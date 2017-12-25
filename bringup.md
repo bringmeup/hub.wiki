@@ -1,5 +1,7 @@
 # boot
 
+## boot mode
+
 According to Reference Manual, bootmode can be selected using BOOT_MODE pins:
 
 BOOT_MODE[1:0] | Boot Type
@@ -10,6 +12,15 @@ BOOT_MODE[1:0] | Boot Type
 11|Reserved
 
 Current board config:
+
 [[https://github.com/bringmeup/hub/blob/master/wiki/images/bootmode.png|alt=octocat]]
 
-This means we run in "boot from fuses" mode.
+This means we run in "boot from fuses" mode - the boot flow is controlled by the BT_FUSE_SEL eFUSE
+value.
+
+- If BT_FUSE_SEL = 0, indicating that the boot device (for example, flash, SD/
+MMC) was not programmed yet, the boot flow jumps directly to the Serial Downloader.
+- If BT_FUSE_SEL = 1, the normal boot flow is followed, where the ROM attempts to
+boot from the selected boot device.
+
+## Serial Downloader
