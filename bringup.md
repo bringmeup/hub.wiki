@@ -9,7 +9,7 @@ BOOT_MODE[1:0] | Boot Type | desc
 00|Boot From Fuses | the boot flow is controlled by the BT_FUSE_SEL eFUSE
 value
 01|Serial Downloader
-10|Internal Boot
+10|Internal Boot | execute the boot code from the internal boot ROM
 11|Reserved
 
 Current board config:
@@ -18,7 +18,9 @@ Current board config:
 
 This means we run in 10 - "Internal Boot" mode
 
-### Boot From Fuses mode 00b
+### Boot From Fuses mode 0b00
+
+NOT configured for our board
 
 - If BT_FUSE_SEL = 0, indicating that the boot device (for example, flash, SD/
 MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloader](#serial-downloader).
@@ -26,11 +28,14 @@ MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloa
 boot from the selected boot device (for example, flash, SD/
 MMC).
 
+### Serial Downloader mode 0x01
 
-### Internal Boot mode 10b
-
-
-## Serial Downloader
+NOT configured for our board
 
 The Serial Downloader provides a means to download a program image to the chip over
 the USB serial connection.
+
+### Internal Boot mode 0b10
+
+DEFAULT for our board
+
