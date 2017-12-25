@@ -14,6 +14,12 @@ i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624
 - schematic: U9, U10, U11, U12
 - datasheets: http://www.issi.com/WW/pdf/43-46TR16256A-85120AL.pdf
 
+# Audio codec
+Stereo Audio Codec
+- part name: MAX98091ETM+T
+- schematic: U2
+- datasheets: https://datasheets.maximintegrated.com/en/ds/MAX98091.pdf
+
 
 # SD3
 uSD slot, 4 bit SDIO, 104MB/s max, BOOTABLE, no CARD_DETECT, no WRITE_PROTECT
