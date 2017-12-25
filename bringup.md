@@ -19,7 +19,7 @@ This means we run in "boot from fuses" mode - the boot flow is controlled by the
 value.
 
 - If BT_FUSE_SEL = 0, indicating that the boot device (for example, flash, SD/
-MMC) was not programmed yet, the boot flow jumps directly to the Serial Downloader.
+MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloader](#serial-downloader).
 - If BT_FUSE_SEL = 1, the normal boot flow is followed, where the ROM attempts to
 boot from the selected boot device.
 
