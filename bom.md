@@ -1,6 +1,25 @@
-|subsystem|name|manufacturer|schematic|desc|datasheets|
-|---------|----|------------|---------|----|----------|
-|cpu      |MCIMX6QP5EYM1AA |FREESCALE   |         |i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624|https://goo.gl/J84EGs <br> https://goo.gl/SSkHuQ <br> https://goo.gl/5qfowY |
-|ddr3     |is43tr16256al-15hbl |ISSI    |U9, U10, |256M x 16, 1333MHz                   |https://goo.gl/ZsKBtN        |
-|sd3      |                |            |J5       |uSD slot, 4 bit SDIO, 104MB/s max<br>BOOTABLE<br>no CARD_DETECT, no WRITE_PROTECT|
-|sd1      |                |            |J8       |uSD slot, 4 bit SDIO, 104MB/s max<br>has CARD_DETECT, has WRITE_PROTECT|
+# CPU
+i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624
+- part name: MCIMX6QP5EYM1AA
+- manufacturer: FREESCALE
+- datasheets:
+    - https://www.nxp.com/docs/en/data-sheet/IMX6DQPCEC.pdf
+    - https://www.nxp.com/docs/en/reference-manual/IMX6DQRM.pdf
+    - https://www.nxp.com/part/MCIMX6QP5EYM1AA
+
+# DDR3
+256M x 16, 1333MHz
+- part name: is43tr16256al-15hbl
+- manufacturer: ISSI
+- schematic: U9, U10, U11, U12
+- datasheets: http://www.issi.com/WW/pdf/43-46TR16256A-85120AL.pdf
+
+
+# SD3
+uSD slot, 4 bit SDIO, 104MB/s max, BOOTABLE, no CARD_DETECT, no WRITE_PROTECT
+- schematic: J5
+
+# SD1
+uSD slot, 4 bit SDIO, 104MB/s max, has CARD_DETECT, has WRITE_PROTECT
+- schematic: J5
+
