@@ -17,6 +17,7 @@ i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624
 # Audio codec
 Stereo Audio Codec
 - part name: MAX98091ETM+T
+- manufacturer: maxim
 - schematic: U2
 - datasheets: https://datasheets.maximintegrated.com/en/ds/MAX98091.pdf
 
