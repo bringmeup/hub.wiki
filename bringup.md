@@ -16,7 +16,7 @@ Current board config:
 
 [[https://github.com/bringmeup/hub/blob/master/wiki/images/bootmode.png|alt=octocat]]
 
-This means we run in 10 -[Internal Boot mode](#internal-boot-mode)
+Above schematic shows, that we run in 0b10 [Internal Boot mode](#internal-boot-mode)
 
 ### Boot From Fuses mode
 
