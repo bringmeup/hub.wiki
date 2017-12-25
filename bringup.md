@@ -28,7 +28,7 @@ MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloa
 boot from the selected boot device (for example, flash, SD/
 MMC).
 
-### Serial Downloader mode 0x01
+### Serial Downloader mode 0b01
 
 NOT configured for our board
 
@@ -39,3 +39,11 @@ the USB serial connection.
 
 DEFAULT for our board
 
+Processor continues to execute the boot code from the internal boot ROM.
+
+- performs the hardware initialization
+- loads the program image from the chosen boot device
+- performs the image validation using the HAB library
+- jumps to an address derived from the program image
+
+If an error occurs during the internal boot, the boot code jumps to the [Serial Downloader](#serial-downloader).
