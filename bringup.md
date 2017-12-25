@@ -16,11 +16,11 @@ Current board config:
 
 [[https://github.com/bringmeup/hub/blob/master/wiki/images/bootmode.png|alt=octocat]]
 
-This means we run in 10 - "Internal Boot" mode
+This means we run in 10 -[Internal Boot mode](#internal-boot-mode)
 
-### Boot From Fuses mode 0b00
+### Boot From Fuses mode
 
-NOT configured for our board
+0b00; NOT configured for our board
 
 - If BT_FUSE_SEL = 0, indicating that the boot device (for example, flash, SD/
 MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloader](#serial-downloader).
@@ -28,16 +28,16 @@ MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloa
 boot from the selected boot device (for example, flash, SD/
 MMC).
 
-### Serial Downloader mode 0b01
+### Serial Downloader mode
 
-NOT configured for our board
+0b01; NOT configured for our board
 
 The Serial Downloader provides a means to download a program image to the chip over
 the USB serial connection.
 
-### Internal Boot mode 0b10
+### Internal Boot mode
 
-DEFAULT for our board
+0b10; DEFAULT for our board
 
 Processor continues to execute the boot code from the internal boot ROM.
 
