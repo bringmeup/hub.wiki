@@ -47,3 +47,7 @@ Processor continues to execute the boot code from the internal boot ROM.
 - jumps to an address derived from the program image
 
 If an error occurs during the internal boot, the boot code jumps to the [Serial Downloader](#serial-downloader).
+
+Boot flow is controlled by eFUSE combination, but can be overriden by GPIO if BT_FUSE_SEL=0.
+
+**TODO:** check if we have access to BOOT_CFGxy pins
