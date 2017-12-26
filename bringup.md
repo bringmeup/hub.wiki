@@ -6,8 +6,7 @@ According to Reference Manual, bootmode can be selected using BOOT_MODE pins:
 
 BOOT_MODE[1:0] | Boot Type | desc
 --- | --- | ---
-00|Boot From Fuses | the boot flow is controlled by the BT_FUSE_SEL eFUSE
-value
+00|Boot From Fuses | the boot flow is controlled by the BT_FUSE_SEL eFUSE value
 01|Serial Downloader
 10|Internal Boot | execute the boot code from the internal boot ROM
 11|Reserved
