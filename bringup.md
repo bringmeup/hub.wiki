@@ -13,7 +13,7 @@ BOOT_MODE[1:0] | Boot Type | desc
 
 Current board config:
 
-[[https://github.com/bringmeup/hub/blob/master/wiki/images/bootmode.png|alt=octocat]]
+[[https://github.com/bringmeup/hub/blob/master/wiki/images/bootmode.png|alt=bootmode]]
 
 Above schematic shows, that we run in 0b10 [Internal Boot mode](#internal-boot-mode)
 
@@ -49,4 +49,14 @@ If an error occurs during the internal boot, the boot code jumps to the [Serial 
 
 Boot flow is controlled by eFUSE combination, but can be overriden by GPIO if BT_FUSE_SEL=0.
 
-**TODO:** check if we have access to BOOT_CFGxy pins
+This is how boot config is chosen on our board:
+
+[[https://github.com/bringmeup/hub/blob/master/wiki/images/bootcfg.png|alt=bootcfg]]
+
+Which translates to the following configuration:
+
+```
+           |MSB-----|--------|--------|-----LSB|
+current:  0b00000000 00000000 00111000 01001100  =  0x0000384C
+possible: 0b-------- -------- 11-0---- --110011 (everything is possible, but this requires just a simple resoldering)
+```
