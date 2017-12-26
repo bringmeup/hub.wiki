@@ -22,7 +22,7 @@ Above schematic shows, that we run in 0b10 [Internal Boot mode](#internal-boot-m
 0b00; NOT configured for our board
 
 - If BT_FUSE_SEL = 0, indicating that the boot device (for example, flash, SD/
-MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloader](#serial-downloader).
+MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloader mode](#serial-downloader-mode).
 - If BT_FUSE_SEL = 1, the normal boot flow is followed, where the ROM attempts to
 boot from the selected boot device (for example, flash, SD/
 MMC).
@@ -45,9 +45,9 @@ Processor continues to execute the boot code from the internal boot ROM.
 - performs the image validation using the HAB library
 - jumps to an address derived from the program image
 
-If an error occurs during the internal boot, the boot code jumps to the [Serial Downloader](#serial-downloader).
+If an error occurs during the internal boot, the boot code jumps to the [Serial Downloader mode](#serial-downloader-mode).
 
-Boot flow is controlled by eFUSE combination, but can be overriden by GPIO if BT_FUSE_SEL=0. In our case, BOOT_CFG0-31 bits are set to 0x0000384C. See [Boot config pins](#Boot-config-pins) for more details
+Boot flow is controlled by eFUSE combination, but can be overriden by GPIO if BT_FUSE_SEL=0. In our case, BOOT_CFG0-31 bits are set to 0x0000384C. See [Boot config pins](#boot-config-pins) for more details
 
 ### Boot config pins
 
