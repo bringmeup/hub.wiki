@@ -47,7 +47,9 @@ Processor continues to execute the boot code from the internal boot ROM.
 
 If an error occurs during the internal boot, the boot code jumps to the [Serial Downloader](#serial-downloader).
 
-Boot flow is controlled by eFUSE combination, but can be overriden by GPIO if BT_FUSE_SEL=0.
+Boot flow is controlled by eFUSE combination, but can be overriden by GPIO if BT_FUSE_SEL=0. In our case, BOOT_CFG0-31 bits are set to 0x0000384C. See [Boot config pins](#Boot-config-pins) for more details
+
+### Boot config pins
 
 This is how boot config is chosen on our board:
 
