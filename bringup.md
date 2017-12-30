@@ -69,7 +69,7 @@ BOOT_CFG1[7:0] = 0x4C = 0b01001100
 ```
 
 BOOT_CFG1[7:4] | Boot device | our config
---- | ---
+--- | --- | ---
 0000 | NOR/OneNAND (EIM)
 0001 | Reserved
 0010 | SSD/Hard Disk (SATA)
