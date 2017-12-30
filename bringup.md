@@ -78,3 +78,12 @@ BOOT_CFG1[7:4] | Boot device | our config
 011x | MMC/eMMC
 1xxx | Raw NAND
 
+For details on our boot mode see **8.5.3.3 SD, eSD, and SDXC** in application processor reference manual
+
+It seems that BOOT_CFG1[4] configures the 'fast boot' mode:
+- 0 - Normal boot we have 0
+- 1 - Fast boot
+
+
+
+
