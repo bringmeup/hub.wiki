@@ -61,4 +61,9 @@ Which translates to the following configuration:
            |MSB-----|--------|--------|-----LSB|
 current:  0b00000000 00000000 00111000 01001100  =  0x0000384C
 possible: 0b-------- -------- 11-0---- --110011 (everything is possible, but this requires just a simple resoldering)
+
+BOOT_CFG4[7:0] = 0x00
+BOOT_CFG3[7:0] = 0x00
+BOOT_CFG2[7:0] = 0x38 = 0b00111000
+BOOT_CFG1[7:0] = 0x4C = 0b01001100
 ```
