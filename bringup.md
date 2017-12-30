@@ -67,3 +67,13 @@ BOOT_CFG3[7:0] = 0x00
 BOOT_CFG2[7:0] = 0x38 = 0b00111000
 BOOT_CFG1[7:0] = 0x4C = 0b01001100
 ```
+
+BOOT_CFG1[7:4] | Boot device
+--- | ---
+0000 | NOR/OneNAND (EIM)
+0001 | Reserved
+0010 | SSD/Hard Disk (SATA)
+0011 | Serial ROM (I 2 C/SPI)
+010x | SD/eSD/SDXC
+011x | MMC/eMMC
+1xxx | Raw NAND
