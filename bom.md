@@ -20,7 +20,7 @@ Stereo Audio Codec
 - manufacturer: MAXIM
 - schematic: U2
 - datasheets: https://datasheets.maximintegrated.com/en/ds/MAX98091.pdf
-
+- supported in kernel: https://patchwork.kernel.org/patch/4401321/
 
 # SD3
 uSD slot, 4 bit SDIO, 104MB/s max, BOOTABLE, no CARD_DETECT, no WRITE_PROTECT
