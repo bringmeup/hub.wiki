@@ -8,7 +8,7 @@ i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624
     - https://www.nxp.com/part/MCIMX6QP5EYM1AA
 
 # DDR3
-256M x 16, 1333MHz
+4 chipsets of 256M x 16, 1333MHz - this is different than nitrogen6x which uses 4 chipsets of 128m x 16
 - part name: is43tr16256al-15hbl
 - manufacturer: ISSI
 - schematic: U9, U10, U11, U12
