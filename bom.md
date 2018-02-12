@@ -13,6 +13,7 @@ i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624
 - manufacturer: ISSI
 - schematic: U9, U10, U11, U12
 - datasheets: http://www.issi.com/WW/pdf/43-46TR16256A-85120AL.pdf
+- simillar datasheet used in 4x 256M x 16 config of nitrogen: http://www.datasheet-pdf.com/PDF/D2516EC4BXGGB-Datasheet-Kingston-855386
 
 # Audio codec
 Stereo Audio Codec
