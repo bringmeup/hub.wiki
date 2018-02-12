@@ -18,7 +18,7 @@ i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624
 # WiFi
 - part name: cbm283iq2b
 - manufacturer: flairmicro
-- uses UART5
+- interfaces: UART5, SDIO4
 - datasheet: https://www.maritex.com.pl/product/attachment/111325/4f3c6fa59303c681b7407640c84ad273
 
 # Audio codec
