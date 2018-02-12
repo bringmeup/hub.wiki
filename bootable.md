@@ -9,6 +9,6 @@ uboot:
 ```
 $ cd bootable/bootloader/uboot-imx/
 $ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm distclean
-$ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm nitrogen6q_defconfig
+$ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm nexo_defconfig
 $ make make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm
 ```
