@@ -10,5 +10,5 @@ uboot:
 $ cd bootable/bootloader/uboot-imx/
 $ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm distclean
 $ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm nexo_defconfig
-$ make make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm
+$ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j 3
 ```
