@@ -15,6 +15,10 @@ i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624
 - datasheets: http://www.issi.com/WW/pdf/43-46TR16256A-85120AL.pdf
 - simillar datasheet used in 4x 256M x 16 config of nitrogen: http://www.datasheet-pdf.com/PDF/D2516EC4BXGGB-Datasheet-Kingston-855386
 
+# WiFi
+- uses UART5
+- datasheet: https://www.maritex.com.pl/product/attachment/111325/4f3c6fa59303c681b7407640c84ad273
+
 # Audio codec
 Stereo Audio Codec
 - part name: MAX98091ETM+T
