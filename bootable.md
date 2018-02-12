@@ -6,6 +6,10 @@ $ make CROSS_COMPILE=../prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi- A
 $ make CROSS_COMPILE=../prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi- ARCH=arm zImage
 ```
 uboot:
+prerequisite:
+```
+$ sudo apt-get install gcc-arm-linux-gnueabihf
+```
 ```
 $ cd bootable/bootloader/uboot-imx/
 $ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm distclean
