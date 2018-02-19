@@ -21,6 +21,9 @@ $ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j 3
 
 
 Some random notes from internet
+
+https://community.nxp.com/docs/DOC-95017
+
 ```
 I manged to get Linux image working, using the next :
 
