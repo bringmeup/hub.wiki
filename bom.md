@@ -6,6 +6,11 @@ i.MX 6 series 32-bit MPU, Quad ARM Cortex-A9 core, 1GHz, FCBGA 624
     - https://www.nxp.com/docs/en/data-sheet/IMX6DQPCEC.pdf
     - https://www.nxp.com/docs/en/reference-manual/IMX6DQRM.pdf
     - https://www.nxp.com/part/MCIMX6QP5EYM1AA
+# display
+LVDS 16:9 FHD, 1920(H) x1080(V) screen and 16.7M colors (RGB 8-bits data driver) with LED backlight 
+- part name: G156HTN02.0
+- manufacturer: AUO
+- datasheets: http://www.display-solution.com/pdf/tft-displays/AUO/AUO_G156HTN02.0_20160418.pdf
 
 # DDR3
 4 chipsets of 256M x 16, 1333MHz - this is different than nitrogen6x which uses 4 chipsets of 128m x 16
