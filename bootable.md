@@ -27,6 +27,8 @@ After u-boot.imx is built and burned to SDCARD, it does not work.
 I tried turning a LED on from ``nexo.c`` and even by using DCD, and it still does not work.
 
 ## LED from DCD
+It turned out, that only a limited set of registers can be accessed from DCD, and GPIO regs are not allowed. But when looking into DCD I observed minor issue in the file format:
+
 ```
 $ hexdump -C u-boot.imx | head -n 3
 00000000  d1 00 20 40 00 00 80 17  00 00 00 00 2c f4 7f 17  |.. @........,...|
@@ -40,4 +42,13 @@ DCD header:
 
 Acording to IMX6 PDF: ``Version: A single-byte field set to 0x41`` - not sure if it matters.
 
-
+The tool used to 'glue' the uboot with DCD and create final image has a 'query' function as well. It tells, that everything is OK:
+```
+$ ./tools/mkimage -l ./u-boot.imx 
+Image Type:   Freescale IMX Boot Image
+Image Ver:    2 (i.MX53/6/7 compatible)
+Mode:         DCD
+Data Size:    491520 Bytes = 480.00 KiB = 0.47 MiB
+Load Address: 177ff420
+Entry Point:  17800000
+```
