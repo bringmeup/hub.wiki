@@ -42,6 +42,8 @@ DCD header:
 
 Acording to IMX6 PDF: ``Version: A single-byte field set to 0x41`` - not sure if it matters.
 
+## Device Configuration Data (DCD)
+
 The tool used to 'glue' the ``u-boot`` with DCD and create final image works like this:
 ```
 ./tools/mkimage -n board/boundary/nexo/nexo.cfg.cfgtmp -T imximage -e 0x17800000 -d u-boot.bin u-boot.imx
