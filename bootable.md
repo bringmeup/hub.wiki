@@ -28,10 +28,12 @@ I tried turning a LED on from ``nexo.c`` and even by using DCD, and it still doe
 
 ## LED from DCD
 ```
+$ hexdump -C u-boot.imx | head -n 3
 00000000  d1 00 20 40 00 00 80 17  00 00 00 00 2c f4 7f 17  |.. @........,...|
 00000010  20 f4 7f 17 00 f4 7f 17  00 00 00 00 00 00 00 00  | ...............|
-00000020  00 f0 7f 17 00 80 07 00  00 00 00 00 d2 03 30 40  |..............0@|  <--- last 4B are header
+00000020  00 f0 7f 17 00 80 07 00  00 00 00 00 d2 03 30 40  |..............0@| <- last 4B is DCD header
 ```
+DCD header:
 - tag: d2
 - len: 03 30
 - ver: 40
