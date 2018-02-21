@@ -42,7 +42,12 @@ DCD header:
 
 Acording to IMX6 PDF: ``Version: A single-byte field set to 0x41`` - not sure if it matters.
 
-The tool used to 'glue' the uboot with DCD and create final image has a 'query' function as well. It tells, that everything is OK:
+The tool used to 'glue' the ``u-boot`` with DCD and create final image works like this:
+```
+./tools/mkimage -n board/boundary/nexo/nexo.cfg.cfgtmp -T imximage -e 0x17800000 -d u-boot.bin u-boot.imx
+```
+
+It can 'query' the image as well. When ``u-boot.imx`` is queried, it looks that everything is OK:
 ```
 $ ./tools/mkimage -l ./u-boot.imx 
 Image Type:   Freescale IMX Boot Image
