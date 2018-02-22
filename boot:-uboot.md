@@ -36,7 +36,7 @@ it will:
 - LED between CANH-CANL sort of works (it's very dim)
 - mmc1 works
 ```
-=> mmc dev 1  
+=> mmc dev 1  (one which does not allow boot)
 switch to partitions #0, OK
 mmc1 is current device
 => mmcinfo  
@@ -53,7 +53,7 @@ Bus Width: 4-bit
 Erase Group Size: 512 Bytes
 ```
 
-- mmc3 works
+- mmc3 works (one which should allow boot)
 ```
 => mmc dev 0
 switch to partitions #0, OK
