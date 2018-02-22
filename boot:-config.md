@@ -1,3 +1,5 @@
+boot configuration (device to read code from) is hardwired using BOOT_MODE pins, but can be changed using FUSEs. For now, default BOOT_MODE looks ok.
+
 # boot mode
 
 According to Reference Manual, bootmode can be selected using BOOT_MODE pins:
