@@ -14,23 +14,6 @@ $ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j 3
 Some random notes from internet
 https://community.nxp.com/docs/DOC-95017
 
-## Device Configuration Data (DCD)
-The tool used to 'glue' the ``u-boot`` with DCD and create final ``u-boot.imx`` image works like this:
-```
-./tools/mkimage -n board/boundary/nexo/nexo.cfg.cfgtmp -T imximage -e 0x17800000 -d u-boot.bin u-boot.imx
-```
-
-It can 'query' the image as well. When ``u-boot.imx`` is queried, it looks that everything is OK:
-```
-$ ./tools/mkimage -l ./u-boot.imx 
-Image Type:   Freescale IMX Boot Image
-Image Ver:    2 (i.MX53/6/7 compatible)
-Mode:         DCD
-Data Size:    491520 Bytes = 480.00 KiB = 0.47 MiB
-Load Address: 177ff420
-Entry Point:  17800000
-```
-
 ## imx_usb_loader
 In order to load ``u-boot`` using ``imx_usb_loader`` do this:
 ```
@@ -89,3 +72,21 @@ Erase Group Size: 512 Bytes
 ### what does not work
 - ethernet
 - boot from SD
+
+## random notes on device Configuration Data (DCD)
+The tool used to 'glue' the ``u-boot`` with DCD and create final ``u-boot.imx`` image works like this:
+```
+./tools/mkimage -n board/boundary/nexo/nexo.cfg.cfgtmp -T imximage -e 0x17800000 -d u-boot.bin u-boot.imx
+```
+
+It can 'query' the image as well. When ``u-boot.imx`` is queried, it looks that everything is OK:
+```
+$ ./tools/mkimage -l ./u-boot.imx 
+Image Type:   Freescale IMX Boot Image
+Image Ver:    2 (i.MX53/6/7 compatible)
+Mode:         DCD
+Data Size:    491520 Bytes = 480.00 KiB = 0.47 MiB
+Load Address: 177ff420
+Entry Point:  17800000
+```
+
