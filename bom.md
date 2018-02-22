@@ -12,6 +12,12 @@ LVDS 16:9 FHD, 1920(H) x1080(V) screen and 16.7M colors (RGB 8-bits data driver)
 - manufacturer: AUO
 - datasheets: http://www.display-solution.com/pdf/tft-displays/AUO/AUO_G156HTN02.0_20160418.pdf
 
+# eth
+Gigabit Ethernet Transceiver with RGMII Support
+- part name: KSZ9031RNXCA
+- manufacturer: microchip
+- datasheets: http://ww1.microchip.com/downloads/en/DeviceDoc/00002117F.pdf
+
 # DDR3
 4 chipsets of 256M x 16, 1333MHz - this is different than nitrogen6x which uses 4 chipsets of 128m x 16
 - part name: is43tr16256al-15hbl
