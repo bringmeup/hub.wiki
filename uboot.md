@@ -15,17 +15,21 @@ Some random notes from internet
 https://community.nxp.com/docs/DOC-95017
 
 ## imx_usb_loader
-In order to load ``u-boot`` using ``imx_usb_loader`` do this:
+First, build ``imx_usb_loader``:
 ```
 $ git clone https://github.com/boundarydevices/imx_usb_loader.git
 $ cd imx_usb_loader
 $ make
 ```
 
-to load ``u-boot.imx`` file
+Then to load ``u-boot.imx`` file using ``imx_usb_loader``:
 ```
 $ sudo ../imx_usb_loader/imx_usb u-boot.imx
 ```
+it will:
+- push DCD to OCRAM, ROM will execute it and configure RAM
+- push ``u-boot`` to RAM
+- start ``u-boot``
 
 ### what works
 - UART work
