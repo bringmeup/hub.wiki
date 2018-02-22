@@ -59,3 +59,47 @@ Data Size:    491520 Bytes = 480.00 KiB = 0.47 MiB
 Load Address: 177ff420
 Entry Point:  17800000
 ```
+
+## imx_usb_loader
+
+I can finally load u-boot.imx and it sort-of works:
+- UART work
+- LED between CANH-CANL sort of works (it's very dim)
+- mmc works
+```
+=> mmc dev 1  
+switch to partitions #0, OK
+mmc1 is current device
+=> mmcinfo  
+Device: FSL_SDHC
+Manufacturer ID: 2
+OEM: 544d
+Name: SA01G 
+Tran Speed: 50000000
+Rd Block Len: 512
+SD version 2.0
+High Capacity: No
+Capacity: 972 MiB
+Bus Width: 4-bit
+Erase Group Size: 512 Bytes
+=> mmc dev 0
+switch to partitions #0, OK
+mmc0 is current device
+=> mmcinfo  
+Device: FSL_SDHC
+Manufacturer ID: 2
+OEM: 544d
+Name: SA04G 
+Tran Speed: 50000000
+Rd Block Len: 512
+SD version 3.0
+High Capacity: Yes
+Capacity: 3.6 GiB
+Bus Width: 4-bit
+Erase Group Size: 512 Bytes
+=> 
+```
+
+What does not work:
+- ethernet
+- boot from SD
