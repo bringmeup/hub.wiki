@@ -65,7 +65,7 @@ Entry Point:  17800000
 I can finally load u-boot.imx and it sort-of works:
 - UART work
 - LED between CANH-CANL sort of works (it's very dim)
-- mmc works
+- mmc1 works
 ```
 => mmc dev 1  
 switch to partitions #0, OK
@@ -82,6 +82,10 @@ High Capacity: No
 Capacity: 972 MiB
 Bus Width: 4-bit
 Erase Group Size: 512 Bytes
+```
+
+- mmc3 works
+```
 => mmc dev 0
 switch to partitions #0, OK
 mmc0 is current device
