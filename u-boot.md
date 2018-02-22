@@ -62,7 +62,11 @@ Entry Point:  17800000
 
 ## imx_usb_loader
 
-I can finally load u-boot.imx and it sort-of works:
+```
+$ git clone https://github.com/boundarydevices/imx_usb_loader.git
+cd imx_usb_loader
+```
+I can finally load u-boot.imx like this: ``$ sudo ../imx_usb_loader/imx_usb u-boot.imx`` and it sort-of works. 
 - UART work
 - LED between CANH-CANL sort of works (it's very dim)
 - mmc1 works
