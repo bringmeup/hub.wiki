@@ -1,6 +1,4 @@
-# boot
-
-## boot mode
+# boot mode
 
 According to Reference Manual, bootmode can be selected using BOOT_MODE pins:
 
@@ -17,7 +15,7 @@ Current board config:
 
 Above schematic shows, that we run in 0b10 [Internal Boot mode](#internal-boot-mode)
 
-### Boot From Fuses mode
+## Boot From Fuses mode
 
 0b00; NOT configured for our board
 
@@ -27,14 +25,14 @@ MMC) was not programmed yet, the boot flow jumps directly to the [Serial Downloa
 boot from the selected boot device (for example, flash, SD/
 MMC).
 
-### Serial Downloader mode
+## Serial Downloader mode
 
 0b01; NOT configured for our board
 
 The Serial Downloader provides a means to download a program image to the chip over
 the USB serial connection.
 
-### Internal Boot mode
+## Internal Boot mode
 
 0b10; DEFAULT for our board
 
@@ -49,7 +47,7 @@ If an error occurs during the internal boot, the boot code jumps to the [Serial 
 
 Boot flow is controlled by eFUSE combination, but can be overriden by GPIO if BT_FUSE_SEL=0. In our case, BOOT_CFG0-31 bits are set to 0x0000384C. See [Boot config pins](#boot-config-pins) for more details
 
-### Boot config pins
+## Boot config pins
 
 This is how boot config is chosen on our board:
 
