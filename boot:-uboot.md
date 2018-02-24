@@ -38,6 +38,20 @@ Capacity: 972 MiB
 Bus Width: 4-bit
 Erase Group Size: 512 Bytes
 ```
+
+TODO:
+- prepare some 'helpers' for updating the ``u-boot`` from ``u-boot`` (e.g. a script that will download image using eth and then flash SD card automatically)
+- fix ETH ethaddress issues (in order to play with ETH mac has to be set manually using ``setenv ethaddress 01:00:foo...``)
+- consider enabling LCD/lvds from u-boot (can be easier than kernel)
+- reading more than 1 sector from SD card does not work... fortunately, writing does
+```
+=> mmc read 0x12000000 0x0 0x3
+
+MMC read: dev # 0, block # 0, count 3 ... timeout irqstat=10100
+0 blocks read: ERROR
+```
+
+
 # flashing the SD card
 This will reformat the SD card, push u-boot to it, and create partition layout I would like to have:
 ```
