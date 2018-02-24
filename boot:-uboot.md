@@ -41,10 +41,23 @@ Erase Group Size: 512 Bytes
 
 # updating u-boot from u-boot
 Two simple steps:
-1. download image
-2. flash image
+1. download the u-boot.imx
+2. flash the u-boot.imx to bootable sd-card
 
-## downloading image
+This is the partition layout I would like to have:
+```
+#  +-----+------+--------+-----+-----------+----------------
+#  | MBR |  ... | u-boot | ... |u-boot env | FAT partitions ...
+#  +-----+------+--------+-----+-----------+----------------
+#  0     512    1024           1Mi         20Mi
+```
+Some random notes on the proposed partition layout
+- 1024 is the 'magic' number IMX requires -- this is where ROM will look for bootloader
+- in this layout ``u-boot`` image can't be larger than 1Mi - 1024 bytes (should be enough, 0.5MB so far)
+- u-boot environment can get corrupted (or corrupt u-boot) if u-boot will get too big
+- there is ~19MB of 'free space' that can be used for non-volatile stuff that does not necessarily belong to the file system (not sure if we need that much, or even at all)
+
+## downloading u-boot.imx
 Can be done using ethernet (faster, but requires TFTP or NFS setup on host side) or serial (slower, but no setup on host side is required)
 
 Downloading u-boot.imx using serial:
@@ -52,10 +65,11 @@ Downloading u-boot.imx using serial:
 - send ``u-boot.imx`` file using xmodem protocol (in minicom use "ctrl+a z" "S" "xmodem")
 - image will be available @ 0x12000000
 
-## flashing image
+## flashing u-boot.imx
+
 - calculate size to burn in blocks, e.g. 0.5MB / 512 = 0x400
 - know where your image is (0x12000000 is RAM address where image is downloaded to using ``loadx`` (xmodem/serial))
-- burn:
+- flash the image to `bootable` sdcard (0 on our board), at the 2nd block (2nd block = 1024B, which is where ROM starts to look for bootloader)
 ```
 => mmc dev 0
 switch to partitions #0, OK
