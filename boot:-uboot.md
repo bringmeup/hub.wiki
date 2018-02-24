@@ -16,27 +16,11 @@ $ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j 3
 Some random notes from internet
 https://community.nxp.com/docs/DOC-95017
 
-## imx_usb_loader
-First, build ``imx_usb_loader``:
-```
-$ git clone https://github.com/boundarydevices/imx_usb_loader.git
-$ cd imx_usb_loader
-$ make
-```
-
-Then to load ``u-boot.imx`` file using ``imx_usb_loader``:
-```
-$ sudo ../imx_usb_loader/imx_usb u-boot.imx
-```
-it will:
-- push DCD to OCRAM, ROM will execute it and configure RAM
-- push ``u-boot`` to RAM
-- start ``u-boot``
-
-### what works
-- UART work
+# porting status
+What works:
+- UART
 - ethernet
-- bootable mmc (0) and auxillary 3 (1) works
+- bootable mmc (0) and auxillary 3 (1) works (writing to them is fine, reading from them not so much)
 ```
 => mmc dev 0 
 switch to partitions #0, OK
@@ -55,18 +39,18 @@ Bus Width: 4-bit
 Erase Group Size: 512 Bytes
 ```
 
-## updating u-boot from board itself
+# updating u-boot from u-boot
 Two simple steps:
 1. download image
 2. flash image
 
-### downloading image
+## downloading image
 Using serial:
 - invoke ``loadx`` in ``u-boot`` console
 - send ``u-boot.imx`` file using xmodem protocol (in minicom use "ctrl+a z" "S" "xmodem")
 - image will be available @ 0x12000000
 
-### flashing image
+## flashing image
 - calculate size to burn in blocks, e.g. 0.5MB / 512 = 0x400
 - know where your image is (0x12000000 is RAM address where image is downloaded to using ``loadx`` (xmodem/serial))
 - burn:
@@ -79,7 +63,24 @@ MMC write: dev # 0, block # 2, count 1024 ... 1024 blocks written: OK
 ```
 - reset
 
-## random notes on device Configuration Data (DCD)
+# random notes: using imx_loader to flash the board (deprecated, we have sdcard now)
+First, build ``imx_usb_loader``:
+```
+$ git clone https://github.com/boundarydevices/imx_usb_loader.git
+$ cd imx_usb_loader
+$ make
+```
+
+Then to load ``u-boot.imx`` file using ``imx_usb_loader``:
+```
+$ sudo ../imx_usb_loader/imx_usb u-boot.imx
+```
+it will:
+- push DCD to OCRAM, ROM will execute it and configure RAM
+- push ``u-boot`` to RAM
+- start ``u-boot``
+
+# random notes: device Configuration Data (DCD)
 The tool used to 'glue' the ``u-boot`` with DCD and create final ``u-boot.imx`` image works like this:
 ```
 ./tools/mkimage -n board/boundary/nexo/nexo.cfg.cfgtmp -T imximage -e 0x17800000 -d u-boot.bin u-boot.imx
