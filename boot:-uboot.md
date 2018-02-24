@@ -54,9 +54,20 @@ Erase Group Size: 512 Bytes
 ```
 
 ## updating u-boot from board itself
+Two simple steps:
+1. download image
+2. flash image
 
-- download image
-- flash image ( 0x400 * 512 = 0.5MB, 0x12000000 is RAM address where image was downloaded to)
+### downloading image
+Using serial:
+- invoke ``loadx`` in ``u-boot`` console
+- send ``u-boot.imx`` file using xmodem protocol (in minicom use "ctrl+a z" "S" "xmodem")
+- image will be available @ 0x12000000
+
+### flashing image
+- calculate size to burn in blocks, e.g. 0.5MB / 512 = 0x400
+- know where your image is (0x12000000 is RAM address where image is downloaded to using ``loadx`` (xmodem/serial))
+- burn:
 ```
 => mmc dev 0
 switch to partitions #0, OK
@@ -64,6 +75,7 @@ mmc0 is current device
 => mmc write 0x12000000 0x2 0x400
 MMC write: dev # 0, block # 2, count 1024 ... 1024 blocks written: OK
 ```
+- reset
 
 ## random notes on device Configuration Data (DCD)
 The tool used to 'glue' the ``u-boot`` with DCD and create final ``u-boot.imx`` image works like this:
