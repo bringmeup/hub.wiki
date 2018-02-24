@@ -38,13 +38,16 @@ Capacity: 972 MiB
 Bus Width: 4-bit
 Erase Group Size: 512 Bytes
 ```
+# flashing the SD card
+This will reformat the SD card, push u-boot to it, and create partition layout I would like to have:
+```
+$ cd bootable/bootloader/uboot-imx
+$ sudo ./burn.sh /dev/mmcblk0
+```
+This is not a final script that will be used to 'flash the whole thing'. It's just for ``u-boot`` development.
+That said, partition creation is not strictly required, but ``burn.sh`` script create them anyway.
 
-# updating u-boot from u-boot
-Two simple steps:
-1. download the u-boot.imx
-2. flash the u-boot.imx to bootable sd-card
-
-This is the partition layout I would like to have:
+This is the partition layout:
 ```
 #  +-----+------+--------+-----+-----------+----------------
 #  | MBR |  ... | u-boot | ... |u-boot env | FAT partitions ...
@@ -52,10 +55,17 @@ This is the partition layout I would like to have:
 #  0     512    1024           1Mi         20Mi
 ```
 Some random notes on the proposed partition layout
-- 1024 is the 'magic' number IMX requires -- this is where ROM will look for bootloader
-- in this layout ``u-boot`` image can't be larger than 1Mi - 1024 bytes (should be enough, 0.5MB so far)
+- MBR starts at 0 (nothing special here)
+- 1024 is the 'magic' number IMX requires -- this is where ROM will look for bootloader. This is **the only section strictly required by u-boot**, and it's address can't be different
+- u-boot environment starts at 1MiB, which means that ``u-boot`` image can't be larger than 1Mi - 1024 bytes (should be enough, 0.5MB so far)
 - u-boot environment can get corrupted (or corrupt u-boot) if u-boot will get too big
 - there is ~19MB of 'free space' that can be used for non-volatile stuff that does not necessarily belong to the file system (not sure if we need that much, or even at all)
+
+
+# updating u-boot from u-boot
+Two simple steps:
+1. download the u-boot.imx
+2. flash the u-boot.imx to bootable sd-card
 
 ## downloading u-boot.imx
 Can be done using ethernet (faster, but requires TFTP or NFS setup on host side) or serial (slower, but no setup on host side is required)
