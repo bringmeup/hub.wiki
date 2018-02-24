@@ -45,7 +45,9 @@ Two simple steps:
 2. flash image
 
 ## downloading image
-Using serial:
+Can be done using ethernet (faster, but requires TFTP or NFS setup on host side) or serial (slower, but no setup on host side is required)
+
+Downloading u-boot.imx using serial:
 - invoke ``loadx`` in ``u-boot`` console
 - send ``u-boot.imx`` file using xmodem protocol (in minicom use "ctrl+a z" "S" "xmodem")
 - image will be available @ 0x12000000
@@ -62,6 +64,10 @@ mmc0 is current device
 MMC write: dev # 0, block # 2, count 1024 ... 1024 blocks written: OK
 ```
 - reset
+```
+=> reset
+```
+- profit
 
 # random notes: using imx_loader to flash the board (deprecated, we have sdcard now)
 First, build ``imx_usb_loader``:
