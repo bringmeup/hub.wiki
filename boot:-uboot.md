@@ -33,10 +33,10 @@ it will:
 
 ### what works
 - UART work
-- LED between CANH-CANL sort of works (it's very dim)
-- mmc1 works
+- ethernet
+- bootable mmc (0) and auxillary 3 (1) works
 ```
-=> mmc dev 1  (one which does not allow boot)
+=> mmc dev 0 
 switch to partitions #0, OK
 mmc1 is current device
 => mmcinfo  
@@ -53,29 +53,17 @@ Bus Width: 4-bit
 Erase Group Size: 512 Bytes
 ```
 
-- mmc3 works (one which should allow boot)
+## updating u-boot from board itself
+
+- download image
+- flash image ( 0x400 * 512 = 0.5MB, 0x12000000 is RAM address where image was downloaded to)
 ```
 => mmc dev 0
 switch to partitions #0, OK
 mmc0 is current device
-=> mmcinfo  
-Device: FSL_SDHC
-Manufacturer ID: 2
-OEM: 544d
-Name: SA04G 
-Tran Speed: 50000000
-Rd Block Len: 512
-SD version 3.0
-High Capacity: Yes
-Capacity: 3.6 GiB
-Bus Width: 4-bit
-Erase Group Size: 512 Bytes
-=> 
+=> mmc write 0x12000000 0x2 0x400
+MMC write: dev # 0, block # 2, count 1024 ... 1024 blocks written: OK
 ```
-
-### what does not work
-- ethernet
-- boot from SD
 
 ## random notes on device Configuration Data (DCD)
 The tool used to 'glue' the ``u-boot`` with DCD and create final ``u-boot.imx`` image works like this:
