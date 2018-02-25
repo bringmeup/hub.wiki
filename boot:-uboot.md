@@ -88,7 +88,26 @@ Can be done using ethernet (faster, but requires TFTP or NFS setup on host side)
 TBD
 
 ### downloading u-boot.imx using NFS
-TBD
+Prepare your host:
+```
+$ sudo apt install nfs-kernel-server
+$ sudo mkdir /srv/aosp/
+$ cd /srv/aosp/
+$ sudo ln -s /path/to/your/uboot/dir uboot
+$ cat 
+/srv/aosp/uboot/  192.168.1.1/24(ro,sync,no_root_squash)
+/srv/aosp/boot/   192.168.1.1/24(ro,sync,no_root_squash)
+/srv/aosp/rootfs/ 192.168.1.1/24(ro,sync,no_root_squash)
+$ sudo systemctl restart nfs-kernel-server.service
+```
+Assuming your host is ready, download the image (use ``tail -f /var/log/syslog`` for debugging)
+```
+=> nfs 0x12000000 192.168.1.100:/srv/aosp/uboot/u-boot.imx                                                                      
+#################################################################
+         ##################################
+done
+Bytes transferred = 502784 (7ac00 hex)
+```
 
 ### downloading u-boot.imx using serial
 - invoke ``loadx`` in ``u-boot`` console
