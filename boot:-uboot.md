@@ -88,7 +88,11 @@ Can be done using ethernet (faster, but requires TFTP or NFS setup on host side)
 TBD
 
 ### downloading u-boot.imx using NFS
-Prepare your host:
+Preparing your host is basically:
+- installing ``nfs server``
+- preparing content to be shared (e.g. by symlinking)
+- configuring ``nfs server``
+- restarting ``nfs server``
 ```
 $ sudo apt install nfs-kernel-server
 $ sudo mkdir /srv/aosp/
