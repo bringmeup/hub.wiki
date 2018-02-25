@@ -84,8 +84,25 @@ Two simple steps:
 ## downloading u-boot.imx
 Can be done using ethernet (faster, but requires TFTP or NFS setup on host side) or serial (slower, but no setup on host side is required)
 
-### downloading u-boot.imx using TFTP
-TBD
+Assuming your NFS setup is done the same as mine, and that your ip addresses match mine, this is what you can do to quickly download and burn:
+```
+=> run uload
+BOOTP broadcast 1
+DHCP client bound to address 192.168.1.148 (2 ms)
+#################################################################
+done
+Bytes transferred = 502784 (7ac00 hex)
+
+=> run uburn
+switch to partitions #0, OK
+mmc0 is current device
+MMC write: dev # 0, block # 2, count 1792 ... 1792 blocks written: OK
+
+=> reset
+resetting ...
+```
+
+If the ip addresses don't match yours, use ``setenv`` to modify the ``uload`` variable, and then ``saveenv`` to store your changes.
 
 ### downloading u-boot.imx using NFS
 Preparing your host is basically:
