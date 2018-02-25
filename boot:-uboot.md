@@ -84,7 +84,13 @@ Two simple steps:
 ## downloading u-boot.imx
 Can be done using ethernet (faster, but requires TFTP or NFS setup on host side) or serial (slower, but no setup on host side is required)
 
-Downloading u-boot.imx using serial:
+### downloading u-boot.imx using TFTP
+TBD
+
+### downloading u-boot.imx using NFS
+TBD
+
+### downloading u-boot.imx using serial
 - invoke ``loadx`` in ``u-boot`` console
 - send ``u-boot.imx`` file using xmodem protocol (in minicom use "ctrl+a z" "S" "xmodem")
 - image will be available @ 0x12000000
