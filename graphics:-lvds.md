@@ -1,4 +1,9 @@
-This is what I currently have on kernel-side
+Short status:
+- nothing shows up
+- no +12V on backlight supply
+- userspace is 'sort-of' happy
+
+This is what I currently have on kernel-side:
 ```
 $ adb shell dmesg | ack "lcd|lvds|ldb|backlight|pwm"
 lvds_backlight_supply: supplied by lvds_enable
@@ -8,13 +13,12 @@ ldb 2000000.aips-bus:ldb@020e0008: split mode or dual mode, ignoring second outp
 mxc_sdc_fb fb@0: registered mxc display driver ldb
 ldb 2000000.aips-bus:ldb@020e0008: failed(-22) to set parent of ldb_di0 to pll2_pfd0_352m
 pwm-clock: probe of mipi_mclk failed with error -16
-init: Waiting for /dev/.coldboot_done...
 ueventd: Coldboot took 0.27s.
-init: Waiting for /dev/.coldboot_done took 0.28s.
 ldb 2000000.aips-bus:ldb@020e0008: failed(-22) to set parent of ldb_di0 to pll2_pfd0_352m
 ```
+I think that ldb_di0 is not required, we use both of them in 'split mode', but I am not sure
 
-And from userspace
+And from userspace:
 ```
 $ adb logcat | ack "surfaceflinger|lcd|hwcomposer|backlight|lcd|displaymanager|ldb"
 01-01 00:00:05.466   217   217 I SurfaceFlinger: SurfaceFlinger is starting
