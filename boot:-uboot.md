@@ -16,41 +16,10 @@ $ make CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm -j 3
 Some random notes from internet
 https://community.nxp.com/docs/DOC-95017
 
-# porting status
-What works:
-- UART
-- ethernet
-- bootable mmc (0) and auxillary 3 (1) works (writing to them is fine, reading from them not so much)
-```
-=> mmc dev 0 
-switch to partitions #0, OK
-mmc1 is current device
-=> mmcinfo  
-Device: FSL_SDHC
-Manufacturer ID: 2
-OEM: 544d
-Name: SA01G 
-Tran Speed: 50000000
-Rd Block Len: 512
-SD version 2.0
-High Capacity: No
-Capacity: 972 MiB
-Bus Width: 4-bit
-Erase Group Size: 512 Bytes
-```
-
-TODO:
+# todo
 - prepare some 'helpers' for updating the ``u-boot`` from ``u-boot`` (e.g. a script that will download image using eth and then flash SD card automatically)
 - fix ETH ethaddress issues (in order to play with ETH mac has to be set manually using ``setenv ethaddress 01:00:foo...``)
-- consider enabling LCD/lvds from u-boot (can be easier than kernel)
-- reading more than 1 sector from SD card does not work... fortunately, writing does
-```
-=> mmc read 0x12000000 0x0 0x3
-
-MMC read: dev # 0, block # 0, count 3 ... timeout irqstat=10100
-0 blocks read: ERROR
-```
-
+- consider enabling LCD/lvds from u-boot
 
 # flashing the SD card
 This will reformat the SD card, push u-boot to it, and create partition layout I would like to have:
@@ -61,7 +30,7 @@ $ sudo ./burn.sh /dev/mmcblk0
 This is not a final script that will be used to 'flash the whole thing'. It's just for ``u-boot`` development.
 That said, partition creation is not strictly required, but ``burn.sh`` script create them anyway.
 
-This is the partition layout:
+This is the partition layout you will get:
 ```
 #  +-----+------+--------+-----+-----------+----------------
 #  | MBR |  ... | u-boot | ... |u-boot env | FAT partitions ...
