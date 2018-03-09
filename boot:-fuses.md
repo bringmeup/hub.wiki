@@ -35,4 +35,11 @@ fuse prog 4 3 0x000d
 fuse prog 4 2 0x1500bc4a
 ```
 
+After burning fuses and resetting the board, you can get this:
+```
+Warning: FEC MAC addresses don't match:
+Address in SROM is         00:0d:15:00:bc:4a
+Address in environment is  00:19:b8:00:00:03
+```
+Which is why I will remove MAC from uboot env, and rely on fusebits only.
 
