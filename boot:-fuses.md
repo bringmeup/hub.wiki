@@ -28,7 +28,8 @@ Word 0x00000003: 00000000
 
 And it's possible to burn them:
 **note: this is irreversible!**
-(example for burning MAC Address 00:0d:15:00:bc:4a)
+
+Example: burning MAC 00:0d:15:00:bc:4a
 ```
 fuse prog 4 3 0x000d
 fuse prog 4 2 0x1500bc4a
