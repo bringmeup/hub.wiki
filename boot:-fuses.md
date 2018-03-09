@@ -25,8 +25,8 @@ According to Reference Manual, 48.5:
 - Value of OTP Bank4 Word3 (MAC Address)(OCOTP_MAC1) @ 0x630
 
 The bank/word calculation:
-- (0x620 - 0x400)/0x10 = 34; bank = 34/8 = 4; word = 34%8 = 2
-- (0x630 - 0x400)/0x10 = 35; bank = 35/8 = 4; word = 35%8 = 3
+- (0x620 - 0x400)/0x10 = 34; bank = 34/8 = **4**; word = 34%8 = **2**
+- (0x630 - 0x400)/0x10 = 35; bank = 35/8 = **4**; word = 35%8 = **3**
 
 It's possible to read fuses from uboot
 ```
