@@ -8,15 +8,15 @@ Net:   using PHY at 3
 FEC [PRIME]
 Error: FEC address not set.
 ```
-According to Reference Manual, 48.5:
-- Value of OTP Bank4 Word2 (MAC Address)(OCOTP_MAC0) @ 0x620
-- Value of OTP Bank4 Word3 (MAC Address)(OCOTP_MAC1) @ 0x630
+According to Reference Manual, 48.5, MacAddress has a designated are in fuses:
+- Value of OTP **Bank4** **Word2** (MAC Address)(OCOTP_MAC0) @ 0x620
+- Value of OTP **Bank4** **Word3** (MAC Address)(OCOTP_MAC1) @ 0x630
 
-The bank/word calculation:
+The bank/word calculation (if you wan to do it manually, based on address):
 - (0x620 - 0x400)/0x10 = 34; bank = 34/8 = **4**; word = 34%8 = **2**
 - (0x630 - 0x400)/0x10 = 35; bank = 35/8 = **4**; word = 35%8 = **3**
 
-It's possible to read bank/word calculated above:
+It's possible to read words from a bank, e.g. this is how you read your current MAC:
 ```
 => fuse read 4 2
 Reading bank 4:
@@ -28,7 +28,6 @@ Word 0x00000003: 00000000
 
 And it's possible to burn them:
 **note: this is irreversible!**
-
 (example for burning MAC Address 00:0d:15:00:bc:4a)
 ```
 fuse prog 4 3 0x000d
