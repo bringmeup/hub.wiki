@@ -28,22 +28,20 @@ The bank/word calculation:
 - (0x620 - 0x400)/0x10 = 34; bank = 34/8 = **4**; word = 34%8 = **2**
 - (0x630 - 0x400)/0x10 = 35; bank = 35/8 = **4**; word = 35%8 = **3**
 
-It's possible to read fuses from uboot
+It's possible to read bank/word calculated above:
 ```
 => fuse read 4 2
 Reading bank 4:
-
 Word 0x00000002: 00000000
 => fuse read 4 3
 Reading bank 4:
-
 Word 0x00000003: 00000000
 ```
 
 And it's possible to burn them:
 **note: this is irreversible!**
 
-(example for MAC Address: 00:0d:15:00:bc:4a)
+(example for burning MAC Address 00:0d:15:00:bc:4a)
 ```
 fuse prog 4 3 0x000d
 fuse prog 4 2 0x1500bc4a
