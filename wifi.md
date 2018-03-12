@@ -1,0 +1,24 @@
+# Current status
+Not working, work in progress
+
+## reference
+- https://community.nxp.com/docs/DOC-93603
+- https://www.maritex.com.pl/product/attachment/111325/4f3c6fa59303c681b7407640c84ad273
+
+## done
+- enabled usdhc in dts. I've chosen "ti,wl1283", as the name is simillar to our chipset FLC-CBM283. I am not sure if it is correct -- our wifi chip spec says "based on TI WL8Q andWL8 chipset"
+
+## todo
+- check if slowclock is running
+- understand why according to kernel mmc2 is off
+```
+$ adb shell cat /sys/kernel/debug/mmc2/ios
+clock:		0 Hz
+vdd:		0 (invalid)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	0 (off)
+bus width:	0 (1 bits)
+timing spec:	0 (legacy)
+signal voltage:	0 (3.30 V)
+```
