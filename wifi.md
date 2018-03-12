@@ -14,6 +14,7 @@ CBM283IQ2B:
 - BT, BLE
 - no shared antenna
 - WL/BT dual antenna
+which makes it simillar to WL1837, according to this: http://processors.wiki.ti.com/index.php/WL18xx_Overview
 
 ## done
 - enabled usdhc in dts. I've chosen "ti,wl1283", as the name is simillar to our chipset FLC-CBM283. I am not sure if it is correct -- our wifi chip spec says "based on TI WL8Q andWL8 chipset"
