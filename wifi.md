@@ -5,6 +5,7 @@ Not working, work in progress
 - https://community.nxp.com/docs/DOC-93603
 - https://www.maritex.com.pl/product/attachment/111325/4f3c6fa59303c681b7407640c84ad273
 - http://processors.wiki.ti.com/index.php/WL18xx_Platform_Integration_Guide
+- http://processors.wiki.ti.com/index.php/WL128x
 
 ## done
 - enabled usdhc in dts. I've chosen "ti,wl1283", as the name is simillar to our chipset FLC-CBM283. I am not sure if it is correct -- our wifi chip spec says "based on TI WL8Q andWL8 chipset"
