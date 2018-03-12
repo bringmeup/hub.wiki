@@ -7,6 +7,8 @@ Not working, work in progress
 - http://processors.wiki.ti.com/index.php/WL18xx_Platform_Integration_Guide
 - http://processors.wiki.ti.com/index.php/WL128x
 
+CBM283IQ2B
+
 ## done
 - enabled usdhc in dts. I've chosen "ti,wl1283", as the name is simillar to our chipset FLC-CBM283. I am not sure if it is correct -- our wifi chip spec says "based on TI WL8Q andWL8 chipset"
 
