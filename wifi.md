@@ -22,3 +22,5 @@ bus width:	0 (1 bits)
 timing spec:	0 (legacy)
 signal voltage:	0 (3.30 V)
 ```
+- understand why WPA supplicant is not starting up
+- understand if we have proper firmware
