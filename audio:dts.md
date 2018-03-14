@@ -1,6 +1,4 @@
-# MAX98090 audio CODEC
-
-## DTS Configuration
+### MAX98090 audio CODEC
 
 This device supports I2C only.
 
