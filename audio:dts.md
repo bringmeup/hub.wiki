@@ -2,6 +2,10 @@
 
 This device supports I2C only.
 
+**Signals:**
+
+[[https://github.com/bringmeup/hub/blob/master/wiki/images/max98091_signals.png|alt=max98091_signals]]
+  
 **Required properties:**
 
 - compatible : "maxim,max98090" or "maxim,max98091".
