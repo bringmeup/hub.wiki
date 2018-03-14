@@ -50,3 +50,17 @@ audio-codec@10 {
         interrupts = <TEGRA_GPIO(H, 4) GPIO_ACTIVE_HIGH>;
 };
 ```
+
+From _arch/arm/boot/dts/exynos5800-peach-pi.dts:588_:
+```
+max98091: codec@10 {
+        compatible = "maxim,max98091";
+        reg = <0x10>;
+        interrupts = <2 0>;
+        interrupt-parent = <&gpx0>;
+        pinctrl-names = "default";
+        pinctrl-0 = <&max98091_irq>;
+        clocks = <&pmu_system_controller 0>;
+        clock-names = "mclk";
+};
+```
