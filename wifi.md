@@ -7,6 +7,7 @@ Not working, work in progress
 - http://processors.wiki.ti.com/index.php/WL18xx_Platform_Integration_Guide
 - http://processors.wiki.ti.com/index.php/WL128x
 - http://processors.wiki.ti.com/index.php/WL18xx_First_Time_Getting_Started_Guide_%28IMX6%29#Integration_with_Freescale_android_Lollipop_.28L5.0.0_1.0.0-ga.29_Release
+- http://processors.wiki.ti.com/index.php/WiLink_Troubleshooting
 
 CBM283IQ2B basic features:
 - wlan 2.4G
