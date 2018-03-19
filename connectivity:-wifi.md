@@ -13,7 +13,7 @@ CBM287IQ2B according to Maritex is compatible with TI WL1831, but we have differ
 - fix MAC (currently ETH and WIFI use the same MAC)
 
 ## firmware
-- I've chosen latest firmware from git://git.ti.com/wilink8-wlan/wl18xx_fw.git
+- latest firmware binary from ``git://git.ti.com/wilink8-wlan/wl18xx_fw.git``
 - ``wl18xx-fw-4.bin`` (``1e2115acb07a2425d7a2``)
 
 ## wpa lib_driver_cmd (static library)
