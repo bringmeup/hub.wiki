@@ -16,6 +16,6 @@ CBM287IQ2B according to Maritex is compatible with TI WL1831, but we have differ
 - I've chosen latest firmware from git://git.ti.com/wilink8-wlan/wl18xx_fw.git
 - ``wl18xx-fw-4.bin`` (``1e2115acb07a2425d7a2``)
 
-## wpa cmd_lib
+## wpa lib_driver_cmd (static library)
 - ``lib_driver_cmd_wl12xx`` is used by ``wpa_supplicant_8``, source code is in ``hardware/ti/wlan/mac80211/wpa_supplicant_lib/``
 - ``12`` in the library name does not matter - it is responsible for handling ``wl18xx.ko`` module
