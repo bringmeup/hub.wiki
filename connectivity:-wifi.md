@@ -18,4 +18,4 @@ CBM287IQ2B according to Maritex is compatible with TI WL1831, but we have differ
 
 ## wpa lib_driver_cmd (static library)
 - ``lib_driver_cmd_wl12xx`` is used by ``wpa_supplicant_8``, source code is in ``hardware/ti/wlan/mac80211/wpa_supplicant_lib/``
-- ``12`` in the library name does not matter - it is responsible for handling ``wl18xx.ko`` module
+- ``wl12`` in the library name (instead of ``wl18``) does not matter - it is responsible for handling ``wl18xx.ko`` module
