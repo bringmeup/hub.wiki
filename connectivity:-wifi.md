@@ -1,5 +1,5 @@
 # current status
-- WiFi works fine after using proper firmware
+- WiFi works fine
 
 ## reference
 - https://www.maritex.com.pl/product/attachment/111325/4f3c6fa59303c681b7407640c84ad273
