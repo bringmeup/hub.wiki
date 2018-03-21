@@ -1,3 +1,36 @@
+### MAX98091 registers after load audio driver:
+```
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f    0123456789abcdef
+00: 00 00 02 04 00 00 00 00 00 00 00 00 00 00 1b 00    ..??..........?.
+10: 14 14 03 30 60 00 00 03 03 00 00 10 00 60 00 00    ???0`..??..?.`..
+20: 00 81 04 00 00 00 88 80 00 00 00 00 1a 1a 00 00    .??...??....??..
+30: 00 2c 2c 00 00 00 00 00 00 15 00 00 15 80 00 00    .,,......?..??..
+40: 00 00 01 01 07 00 51 75 25 26 91 7f dc 3e 87 70    ..???.Qu%&???>?p
+50: 88 7d 78 33 1c ba 08 e2 e9 f7 77 72 06 26 ad a5    ?}x3??????wr?&??
+60: 4b fd 56 20 43 83 d5 0a 20 a0 62 4d d8 75 6c 3c    K?V C??? ?bM?ul<
+70: b9 bc 6c 8b d4 00 7e 4d 29 34 73 47 da 9d 1e 3d    ??l??.~M)4sG???=
+80: c5 4e ba 40 88 f3 3e ed e5 a5 ca d1 3e 9e a2 f6    ?N?@??>?????>???
+90: d0 14 63 d1 82 81 8a ce de e1 d2 ac 9a f1 4d 3c    ??c???????????M<
+a0: 22 80 8a b2 d6 bf 4a 4b fd 4d 64 1c 37 28 fa 77    "?????JK?Md?7(?w
+b0: ab 14 3b f2 e2 bc 43 ee 80 cb ca 4f d6 61 03 03    ??;???C????O?a??
+c0: 00 1b 10 00 00 00 00 00 00 00 00 00 00 00 00 00    .??.............
+d0: 00 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00    ..0.............
+e0: 01 00 00 00 83 1f 1f 0a 0a 00 00 00 00 00 00 00    ?...?????.......
+f0: 00 00 00 00 00 00 10 00 07 03 00 00 00 00 00 52    ......?.??.....R
+```
+
+Loose Notes:
+- Register - 0x21 have value 0x81:
+```
+7654 3210
+1000 0001 - 0x81
+1xxx x111 - mask
+
+Bit 7 - MAS == 1 -> Master Mode (LRCLK/BCLK are outputs and timing signals are generated internally).
+Bit 2,1,0 - BSEL[2:0] -> 001: fBCLK = 32 x fS
+```
+ 
+### Mixer controls state after load audio driver:
 ```
 nexo:/ # tinymix
 Mixer name: 'max98091-audio'
