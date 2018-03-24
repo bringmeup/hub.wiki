@@ -18,17 +18,6 @@ d0: 00 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00    ..0.............
 e0: 01 00 00 00 83 1f 1f 0a 0a 00 00 00 00 00 00 00    ?...?????.......
 f0: 00 00 00 00 00 00 10 00 07 03 00 00 00 00 00 52    ......?.??.....R
 ```
-
-Loose Notes:
-- Register - 0x21 have value 0x81:
-```
-7654 3210
-1000 0001 - 0x81
-1xxx x111 - mask
-
-Bit 7 - MAS == 1 -> Master Mode (LRCLK/BCLK are outputs and timing signals are generated internally).
-Bit 2,1,0 - BSEL[2:0] -> 001: fBCLK = 32 x fS
-```
  
 ### Mixer controls state after load audio driver:
 ```
