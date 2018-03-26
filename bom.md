@@ -12,6 +12,10 @@ LVDS 16:9 FHD, 1920(H) x1080(V) screen and 16.7M colors (RGB 8-bits data driver)
 - manufacturer: AUO
 - datasheets: http://www.display-solution.com/pdf/tft-displays/AUO/AUO_G156HTN02.0_20160418.pdf
 
+# camera
+- part name: JAL-OV5640 V2.0
+- datasheets: http://www.kailaptech.com/en/pdf/JAL-OV5640%20V3.0%20OmniVision%20OV5640%20Parallel%20Interface%20Auto%20Focus%205MP%20Camera%20Module.pdf
+
 # eth
 Gigabit Ethernet Transceiver with RGMII Support
 - part name: KSZ9031RNXCA
