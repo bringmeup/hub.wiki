@@ -1,4 +1,4 @@
-# current status
+# status
 - WiFi works fine
 
 ## reference
