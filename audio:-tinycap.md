@@ -1,6 +1,40 @@
+# mux config
+Microphone which is next to the camera is connected to ``IN56`` of ``MIC2`` path. According to schematics we also have a display that is connected to ``IN12`` of ``MIC1`` path -- I was not able to test it (I have *raw* wires there)
+
+This is a mux config of an ``IN56`` microphone (tested):
+```
+5       INT     1       MIC2 Volume                              18
+24      BOOL    1       Record Path DC Blocking                  On
+144     ENUM    1       MIC2 Mux                                 IN56
+126     BOOL    1       Right ADC Mixer MIC1 Switch              Off
+127     BOOL    1       Right ADC Mixer MIC2 Switch              On
+133     BOOL    1       Left ADC Mixer MIC1 Switch               Off
+134     BOOL    1       Left ADC Mixer MIC2 Switch               On
+143     ENUM    1       DMIC Mux                                 ADC
+```
+
+
+This is a mux config of an ``IN12`` microphone (not tested):
+```
+5       INT     1       MIC1 Volume                              18
+24      BOOL    1       Record Path DC Blocking                  On
+144     ENUM    1       MIC1 Mux                                 IN12
+126     BOOL    1       Right ADC Mixer MIC1 Switch              On
+127     BOOL    1       Right ADC Mixer MIC2 Switch              Off
+133     BOOL    1       Left ADC Mixer MIC1 Switch               On
+134     BOOL    1       Left ADC Mixer MIC2 Switch               Off
+143     ENUM    1       DMIC Mux                                 ADC
+```
+
+Some of the mux configs are the same for both microphones and have default values, but I showed them above just for the sake of completeness.
+
+
+# recording
 ```
 timeout 3 adb shell tinycap /sdcard/file.raw -D 0 -d 0 -c 2 -r 44100 -b 16 -p 16 -n 16 ; adb pull /sdcar/file.raw
 ```
+
+# importing to audacity
 
 ```
 5       INT     1       MIC2 Volume                              15
