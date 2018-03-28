@@ -1,5 +1,8 @@
 # mux config
-Microphone which is next to the camera is connected to ``IN56`` of ``MIC2`` path. According to schematics we also have a display that is connected to ``IN12`` of ``MIC1`` path -- I was not able to test it (I have *raw* wires there)
+- microphone which is next to the camera is connected to ``IN56`` of ``MIC2`` path
+- microphone which (acoording to schematics) is somewhere around display is connected to ``IN12`` of ``MIC1`` path
+
+I was not able to test ``IN12`` microphone (I think I have *bare wires there -- not populated on my board)
 
 This is a mux config of an ``IN56`` microphone (tested):
 ```
