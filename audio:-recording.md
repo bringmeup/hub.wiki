@@ -35,6 +35,13 @@ This is a mux config of an ``IN12`` microphone (not tested):
 
 Some of the mux configs are the same for both microphones and have default values, but (probably) they also must be set explicitly (in case something changes them)
 
+**note:** I've noticed that there are some ``ADC`` related controls available -- unfortunately, I have not tested them, but they look promissing:
+```
+12      INT     1       ADCL Boost Volume                        0
+13      INT     1       ADCR Boost Volume                        0
+14      INT     1       ADCL Volume                              12
+15      INT     1       ADCR Volume                              12
+```
 
 # recording
 ```
