@@ -42,8 +42,10 @@ File -> Import -> Raw data...
 
 ## mux example: MIC2 Volume
 15 vs 20
+
 [[https://github.com/bringmeup/hub/blob/master/wiki/images/mix_mic2_volume_15_vs_20.png|alt=volume15vs20]]
 
 ## mux example: Record Path DC Blocking
 On vs Off
+
 [[https://github.com/bringmeup/hub/blob/master/wiki/images/mix_record_path_dc_blocking.png|alt=dcblocking]]
