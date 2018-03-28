@@ -1,3 +1,7 @@
+# status
+``tinycap`` can be used to record sound. Unfortunately, quality is not the best, but I think it's not our fault.
+AOSP recording still does not work.
+
 # mux config
 - microphone which is next to the camera is connected to ``IN56`` of ``MIC2`` path
 - microphone which (acoording to schematics) is somewhere around display is connected to ``IN12`` of ``MIC1`` path
