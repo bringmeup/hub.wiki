@@ -1,5 +1,5 @@
-# bootanimation
-To test full sequence in a loop, invoke this:
+# bootanimation tuning
+To help with graphical design it can be run in a loop, like this
 ```
 $ adb shell "setprop service.bootanim.exit 0; while [ true ]; do start bootanim ; sleep 8 ; stop bootanim; done"
 ```
