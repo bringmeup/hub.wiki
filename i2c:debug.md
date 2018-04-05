@@ -37,6 +37,15 @@ Currently Nexwell Board have two adapters activated:
 - 0 - for camera
 - 2 - for audio codec
 
+# Build Tools
+```
+cd external/i2c-tools
+mm -B
+adb root
+adb remount
+adb push $OUT/system/bin/i2c* /system/bin
+```
+
 # How to check, set, get and dump registers
 ## Check running I2C adapters (i2cdetect)
 
