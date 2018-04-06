@@ -1,11 +1,25 @@
-lumincance (works)
+luminance (works)
 ```
-cat /sys/bus/iio/devices/iio\:device0/in_illuminance_raw
+$ cat /sys/bus/iio/devices/iio\:device0/in_illuminance_raw
 624
 ```
 
 proximity (does not work)
 ```
-cat /sys/bus/iio/devices/iio\:device0/in_proximity_raw
+$ cat /sys/bus/iio/devices/iio\:device0/in_proximity_raw
 0
+```
+
+luminance via i2cdump (works)
+```
+$ i2cdump -f -y -r 0x09-0x09 2 0x51 w                                   
+     0,8  1,9  2,a  3,b  4,c  5,d  6,e  7,f
+08:      09d7 
+```
+
+proximity via i2cdump (does not work)
+```
+$ i2cdump -f -y -r 0x08-0x08 2 0x51 w                                   
+     0,8  1,9  2,a  3,b  4,c  5,d  6,e  7,f
+08: 0000 
 ```
