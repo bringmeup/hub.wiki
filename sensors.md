@@ -24,7 +24,7 @@ $ i2cdump -f -y -r 0x08-0x08 2 0x51 w
 08: 0000 
 ```
 
-dupa all registers
+dump all registers:
 ```
 i2cdump -f -y -r 0x00-0x0e 2 0x51 w                                   
      0,8  1,9  2,a  3,b  4,c  5,d  6,e  7,f
