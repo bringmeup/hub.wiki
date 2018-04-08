@@ -31,3 +31,8 @@ i2cdump -f -y -r 0x00-0x0e 2 0x51 w
 00: 0100 e8d1 0000 0a00 0000 e8d1 0000 0000 
 08: 0000 05f0 0084 0000 0000 0000 1058
 ```
+
+sample setting of a 0x04 register to 0x021c value:
+```
+i2cset -f -y 2 0x51 0x04 0x021c w
+```
