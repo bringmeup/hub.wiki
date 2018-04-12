@@ -9,5 +9,10 @@ At the same time you can push update ``botanimation.zip`` to ``/system/media`` a
 
 # Get screenshot
 ```
-adb shell screencap -p > screen.png
+adb shell screencap -p > screen_$(date +%Y%m%d_%H%M%S).png
+```
+
+# ET Go Home
+```
+adb shell input keyevent 3
 ```
