@@ -6,7 +6,7 @@ aosp$ mmm -j4  frameworks/base/core/res/
 aosp$ adb push out/target/product/nexo/system/framework/framework-res.apk /system/framework/
 aosp$ adb reboot
 ```
-(make sure file-sytstem is remounted)
+*note:* make sure file-sytstem is remounted
 
 # remounting file-system
 This is needed to update anything on the ``read-only`` partitions
@@ -14,7 +14,7 @@ This is needed to update anything on the ``read-only`` partitions
 ```
 $ adb connect 192.168.1.148 && adb root && adb connect 192.168.1.148 && adb remount 
 ```
-
+*note:* you might have to run the above command few times until you get ``remount succeeded`` result
 
 # bootanimation tuning
 To help with graphical design it can be run in a loop, like this
