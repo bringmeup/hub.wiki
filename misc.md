@@ -1,3 +1,10 @@
+# build and flash 'platform' application
+If app is properly added to the image it will be ``dexopted`` during the build, and deployed on a system partition. But sometimes you might want to manually build just a single application instead of deploying a full image. This is how to do it:
+```
+$ mmm DEX_PREOPT_DEFAULT=nostripping packages/services/Unlocker/
+$ adb install out/target/product/nexo/obj/APPS/Unlocker_intermediates/package.apk
+```
+
 # updating frameworks-res
 This is needed when you change something in the ``device/nexwell/nexo/overlay`` or ``device/nexwell/common/overlay`` and you want to test it as quickly, as possible:
 
