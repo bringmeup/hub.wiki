@@ -1,3 +1,10 @@
+# disable automount in Ubuntu
+This should make ``mksdcard.sh`` script more reliable -- sometimes partition are mounted by ``gnome`` making it impossible to work with for flasher scrtipt:
+```
+$ cat etc/udev/rules.d/10-myudisks2.rules
+ACTION=="add|change", SUBSYSTEM=="block", ENV{UDISKS_IGNORE}="1"
+```
+
 # build and flash 'platform' application
 If app is properly added to the image it will be ``dexopted`` during the build, and deployed on a system partition. But sometimes you might want to manually build just a single application instead of deploying a full image. This is how to do it:
 ```
