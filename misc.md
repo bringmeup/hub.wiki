@@ -1,7 +1,12 @@
-# disable automount in Ubuntu
+# read kernel logs from *previous* boot (to analyze reasons of unexpected reboots)
+```
+$ adb shell cat /sys/fs/pstore/console-ramoops-0 
+```
+
+# disable automount feature on Linux host system
 This should make ``mksdcard.sh`` script more reliable -- sometimes partition are mounted by ``gnome`` making it impossible to work with for flasher scrtipt:
 ```
-$ cat etc/udev/rules.d/10-myudisks2.rules
+$ cat etc/udev/rules.d/10-prohibitmount.rules
 ACTION=="add|change", SUBSYSTEM=="block", ENV{UDISKS_IGNORE}="1"
 ```
 
