@@ -4,7 +4,7 @@ To analyze reasons of unexpected reboots, this can be done
 $ adb shell cat /sys/fs/pstore/console-ramoops-0 
 ```
 
-# disable automount feature on Linux host system
+# disable media automount on Linux host
 This should make ``mksdcard.sh`` script more reliable -- sometimes partition are mounted by ``gnome`` making it impossible to work with for flasher scrtipt:
 ```
 $ cat etc/udev/rules.d/10-prohibitmount.rules
