@@ -1,4 +1,5 @@
-# read kernel logs from *previous* boot (to analyze reasons of unexpected reboots)
+# read kernel logs from *previous* boot
+To analyze reasons of unexpected reboots, this can be done
 ```
 $ adb shell cat /sys/fs/pstore/console-ramoops-0 
 ```
