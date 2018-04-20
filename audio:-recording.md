@@ -23,7 +23,7 @@ $ adb shell tinymix 3
 MIC2 Boost Volume: 0 (range 0->2)
 ```
 
-Probably developers plans was to add additional control to first set if ADC amplification is enabled and after that use one from three level of gain. These mayby true because in the code I found a lines below which are not used anywhere and no one mixer control use them:
+Probably developers plans was to have two mixer controls, one for enable/disable analog amp second to set analog boost value from 3 possible. I found some lines in the code which may confirm my suspections. These lines below are prepared to enable Analog Amp but are never used in Mix Ctrl:
 
 ```
 static SOC_ENUM_SINGLE_DECL(max98090_pa1en_enum,
@@ -37,12 +37,8 @@ static SOC_ENUM_SINGLE_DECL(max98090_pa2en_enum,
 			    max98090_micpre_text);
 ```
 
-## Solution
-To resolve that problem the best way and the easiest is to set default registers in max98090.c which are responsible for ADC amplification to arbitrary value.
-
-To set ADV Gain one register is used per microphone:
-* MIC1 - 0x10
-* MIC2 - 0x11
+## Goal
+The goal is to set one 8bit register per channel ``0x10`` for MIC1 and ``0x11`` for MIC2 with correct values which will corresponds to selected Amp Gain.
 
 In that one 8bit register We have two values to set ``PA2EN[6:5]`` and ``PGAM2[4:0]`` (complementary for ``MIC1`` are ``PA1EN`` and ``PGAM2``). Table of values for these two are:
 
@@ -75,7 +71,19 @@ In that one 8bit register We have two values to set ``PA2EN[6:5]`` and ``PGAM2[4
 * 0x01 - +19db
 * 0x00 - +20db
 
+## Solution 1 - Not working
+First the easiest idea is to set default registers in max98090.c which are responsible for ADC amplification to arbitrary value.
+
 So base on above We can set default value from the range 0db-50db amplification for ADC.
+Because the analog gain is always better then ADC, assumption is to use 50db amplification.
+To do that change default register in max98090.c from ``0x14`` to ``0x60``.
+
+```
+
+	{ 0x10, 0x60 }, /* 10 Mic1 Input Level */
+	{ 0x11, 0x60 }, /* 11 Mic2 Input Level */
+```
+
 
 # status
 ``tinycap`` can be used to record sound. Unfortunately, quality is not the best, but I think it's not our fault.
