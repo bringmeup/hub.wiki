@@ -40,7 +40,7 @@ static SOC_ENUM_SINGLE_DECL(max98090_pa2en_enum,
 ## Goal
 The goal is to set one 8bit register per channel ``0x10`` for MIC1 and ``0x11`` for MIC2 with correct values which will corresponds to selected Amp Gain.
 
-In that one 8bit register We have two values to set ``PA2EN[6:5]`` and ``PGAM2[4:0]`` (complementary for ``MIC1`` are ``PA1EN`` and ``PGAM2``). Table of values for these two are:
+In that one 8bit register We have two values to set ``PA2EN[6:5]`` and ``PGAM2[4:0]`` (complementary for ``MIC1`` are ``PA1EN`` and ``PGAM1``). Table of values for these two are:
 
 **PA2EN**
 * 0x0 - Disabled
