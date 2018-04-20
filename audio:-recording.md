@@ -79,11 +79,44 @@ Because the analog gain is always better then ADC, assumption is to use 50db amp
 To do that change default register in max98090.c from ``0x14`` to ``0x60``.
 
 ```
-
+	...
 	{ 0x10, 0x60 }, /* 10 Mic1 Input Level */
 	{ 0x11, 0x60 }, /* 11 Mic2 Input Level */
+	...
 ```
 
+But this solution didn't work. Instead ``0x60`` value I've got ``0x20``. Looks like control logic so much sucks that We need to do solution 2.
+
+## Solution 2
+Add own mixer controls and remove already existing one.
+
+CURRENLTY IN PROGRESS
+
+# The best amplification values
+I made several tests to select the best pair Analog-ADC amplification. Assumption was that Analog Amp is better so We should set up as much gain as We can and help with ADC to get some more decybels.
+
+So far the best found settings are:
+* MIC2 Boost - 30db
+* MIC2 Volume - 20db
+* ADCL Boost - 6db
+* ADCR Boost - 6db
+* ADCL Volume - 0 db
+* ADCL Volume - 0 db
+
+## Some screens from tests
+Below screenshots presents a constantly set ADC amplification and different Analog gain which is changed after each 10 seconds: 0db/10db/20db/30db/40db/50db.
+
+### Test conditions
+I spoke some phrases from distant 0.5 meter from device with a normal voice level just like speaking with someone.
+
+### ADC Boost 0db & ADC Volume 0db
+[[https://github.com/bringmeup/hub/blob/master/wiki/images/analog_only.png|alt=analog_only]]
+
+### ADC Boost 6db & ADC Volume 0db
+[[https://github.com/bringmeup/hub/blob/master/wiki/images/adc_6db.png|alt=adc_6db]]
+
+### ADC Boost 12db & ADC Volume 0db
+[[https://github.com/bringmeup/hub/blob/master/wiki/images/adc_12db.png|alt=adc_12db]]
 
 # status
 ``tinycap`` can be used to record sound. Unfortunately, quality is not the best, but I think it's not our fault.
