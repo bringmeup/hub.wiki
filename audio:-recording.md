@@ -87,10 +87,15 @@ To do that change default register in max98090.c from ``0x14`` to ``0x60``.
 
 But this solution didn't work. Instead ``0x60`` value I've got ``0x20``. Looks like control logic so much sucks that We need to do solution 2.
 
-## Solution 2
+## Solution 2 - OK
 Add own mixer controls and remove already existing one.
+I removed old implementation of Boost and Volume for MIC1/2 and add a new enumeration controls for that registers.
 
-CURRENLTY IN PROGRESS
+Already implemented:
+
+https://github.com/bringmeup/linux-imx6/commit/fade2f4fea252041d608ce58024f1cf2c16476d1
+
+https://github.com/bringmeup/android_hardware_imx/commit/4a0d1dbabebcf3a5ebdd84fc6d3bfcf3822dd4a6
 
 # The best amplification values
 I made several tests to select the best pair Analog-ADC amplification. Assumption was that Analog Amp is better so We should set up as much gain as We can and help with ADC to get some more decybels.
