@@ -104,6 +104,15 @@ Bytes transferred = 502784 (7ac00 hex)
 - send ``u-boot.imx`` file using xmodem protocol (in minicom use "ctrl+a z" "S" "xmodem")
 - image will be available @ 0x12000000
 
+```
+#!/bin/sh
+
+DEV=/dev/ttyUSB0
+
+stty -F $DEV 115200
+sz $1 > $DEV < $DEV
+```
+
 ## flashing u-boot.imx
 
 - calculate size to burn in blocks, e.g. 0.5MB / 512 = 0x400
