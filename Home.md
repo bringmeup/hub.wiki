@@ -21,3 +21,11 @@ is resolved by:
 ```
 sudo apt-get install u-boot-tools
 ```
+this:
+```
+/bin/sh: 1: lzop: not found 
+```
+is resolved by:
+```
+sudo apt-get install lzop
+```
