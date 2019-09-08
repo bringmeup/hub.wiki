@@ -10,3 +10,8 @@ $ source build/envsetup.sh
 $ lunch nexo-eng
 $ make -j3
 ```
+
+Required packages:
+```
+sudo apt-get install u-boot-tools
+```
