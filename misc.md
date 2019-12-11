@@ -3,6 +3,14 @@ To analyze reasons of unexpected reboots, this can be done
 ```
 $ adb shell cat /sys/fs/pstore/console-ramoops-0 
 ```
+# disable selinux
+* stop u-boot boot 
+* force selinux settings
+```
+setenv selinux permissive
+saveenv
+reset
+```
 
 # disable media automount on Linux host
 This should make ``mksdcard.sh`` script more reliable -- sometimes partition are mounted by ``gnome`` making it impossible to work with for flasher scrtipt:
