@@ -175,6 +175,56 @@ ctl     type    num     name                                     value
 
 # current status (some noise present)
 ```
+Mixer name: 'max98091-audio'                                                                                                      
+Number of controls: 146                                                                                                           
+ctl     type    num     name                                     value                                                            
+0       ENUM    1       MIC Bias VCM Bandgap                     High Performance                                                 
+1       INT     1       DMIC MIC Comp Filter Config              5                                                                
+2       ENUM    1       MIC1 Boost Volume                        30db                                                             
+3       ENUM    1       MIC2 Boost Volume                        30db                                                             
+4       ENUM    1       MIC1 Volume                              20db                                                             
+5       ENUM    1       MIC2 Volume                              20db                                                             
+6       INT     1       LINEA Single Ended Volume                1                                                                
+7       INT     1       LINEB Single Ended Volume                1                                                                
+8       INT     1       LINEA Volume                             2                                                                
+9       INT     1       LINEB Volume                             2                                                                
+10      BOOL    1       LINEA Ext Resistor Gain Mode             Off                                                              
+11      BOOL    1       LINEB Ext Resistor Gain Mode             Off                                                              
+12      INT     1       ADCL Boost Volume                        1                                                                
+13      INT     1       ADCR Boost Volume                        1                                                                
+14      INT     1       ADCL Volume                              12                                                               
+15      INT     1       ADCR Volume                              12                                                               
+16      ENUM    1       ADC Oversampling Rate                    128*fs                                                           
+17      BOOL    1       ADC Quantizer Dither                     On                                                               
+18      ENUM    1       ADC High Performance Mode                High Performance                                                 
+19      BOOL    1       DAC Mono Mode                            Off                                                              
+20      BOOL    1       SDIN Mode                                Off                                                              
+21      BOOL    1       SDOUT Mode                               Off                                                              
+22      BOOL    1       SDOUT Hi-Z Mode                          On                                                               
+23      ENUM    1       Filter Mode                              Music                                                            
+24      BOOL    1       Record Path DC Blocking                  On                                                               
+25      BOOL    1       Playback Path DC Blocking                Off                                                              
+26      INT     1       Digital BQ Volume                        15                                                               
+27      INT     1       Digital Sidetone Volume                  0                                                                
+28      INT     1       Digital Coarse Volume                    0                                                                
+29      INT     1       Digital Volume                           15                                                               
+30      BYTE    105     EQ Coefficients                         0000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+000000000000                                                                                                                      
+31      BOOL    1       Digital EQ 3 Band Switch                 Off                                                              
+32      BOOL    1       Digital EQ 5 Band Switch                 Off                                                              
+33      BOOL    1       Digital EQ 7 Band Switch                 Off                                                              
+34      BOOL    1       Digital EQ Clipping Detection            On                                                               
+35      INT     1       Digital EQ Volume                        15                                                               
+36      BOOL    1       ALC Enable                               Off                                                              
+37      ENUM    1       ALC Attack Time                          0.5ms                                                            
+38      ENUM    1       ALC Release Time                         8s                                                               
+39      INT     1       ALC Make Up Volume                       0                                                                
+40      ENUM    1       ALC Compression Ratio                    1:1                                                              
+41      ENUM    1       ALC Expansion Ratio                      1:1                                                              
+42      INT     1       ALC Compression Threshold Volume         31                                                               
+43      INT     1       ALC Expansion Threshold Volume           31                                                               
+44      ENUM    1       DAC HP Playback Performance Mode         High Performance   
 45      ENUM    1       DAC High Performance Mode                High Performance
 46      INT     1       Headphone Left Mixer Volume              3
 47      INT     1       Headphone Right Mixer Volume             3
