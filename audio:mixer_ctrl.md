@@ -6,20 +6,20 @@ ctl     type    num     name                                     value
 0       ENUM    1       MIC Bias VCM Bandgap                     High Performance                                                 
 1       INT     1       DMIC MIC Comp Filter Config              5                                                                
 2       ENUM    1       MIC1 Boost Volume                        30db                                                             
-3       ENUM    1       MIC2 Boost Volume                        30db                                                             
+3       ENUM    1       MIC2 Boost Volume                        30db // relevant! {0, 20 ,30}                                                           
 4       ENUM    1       MIC1 Volume                              20db                                                             
-5       ENUM    1       MIC2 Volume                              20db                                                             
+5       ENUM    1       MIC2 Volume                              20db // relevant! (0-20)                                                           
 6       INT     1       LINEA Single Ended Volume                1                                                                
 7       INT     1       LINEB Single Ended Volume                1                                                                
 8       INT     1       LINEA Volume                             2                                                                
 9       INT     1       LINEB Volume                             2                                                                
 10      BOOL    1       LINEA Ext Resistor Gain Mode             Off                                                              
 11      BOOL    1       LINEB Ext Resistor Gain Mode             Off                                                              
-12      INT     1       ADCL Boost Volume                        1                                                                
-13      INT     1       ADCR Boost Volume                        1                                                                
-14      INT     1       ADCL Volume                              12                                                               
-15      INT     1       ADCR Volume                              12                                                               
-16      ENUM    1       ADC Oversampling Rate                    128*fs                                                           
+12      INT     1       ADCL Boost Volume                        1   // relevant (0-7)                                                             
+13      INT     1       ADCR Boost Volume                        1   // relevant (0-7)                                                             
+14      INT     1       ADCL Volume                              12  // relevant (0-15)                                                             
+15      INT     1       ADCR Volume                              12  // relevant (0-15)                                                             
+16      ENUM    1       ADC Oversampling Rate                    128*fs // relevant {64, 128}                                                          
 17      BOOL    1       ADC Quantizer Dither                     On                                                               
 18      ENUM    1       ADC High Performance Mode                High Performance                                                 
 19      BOOL    1       DAC Mono Mode                            Off                                                              
