@@ -11,6 +11,13 @@ nexo:/ # tinymix 75
 DMIC34 BQ PreAttenuation Volume: 15 (range 0->15)                                      
 ```
 
+## todo
+I've noticed this gets set:
+```
+1       INT     1       DMIC MIC Comp Filter Config              5
+```
+Q: who sets it?
+
 ## idle vs recording
 ![](https://github.com/bringmeup/hub/raw/master/wiki/images/adc-changes1.png)
 ![](https://github.com/bringmeup/hub/raw/master/wiki/images/adc-changes2.png)
