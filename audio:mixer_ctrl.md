@@ -1,5 +1,6 @@
 # current status (some noise present)
 
+## dummy (ignore this section)
 ```
 MIC2 Boost Volume:      Disabled        0db     20db    >30db
 MIC2 Volume:    >20db   19db    18db    17db    16db    15db    14db    13db    12db    11db    10db    9db     8db     7db     6d5
@@ -10,10 +11,13 @@ nexo:/ # tinymix 75
 DMIC34 BQ PreAttenuation Volume: 15 (range 0->15)                                      
 ```
 
-## recording settings
+## when recording
 ```
-1       INT     1       DMIC MIC Comp Filter Config              5                                                         [98/627]
-2       ENUM    1       MIC1 Boost Volume                        30db                                                             
+Number of controls: 146                                                                                                           
+ctl     type    num     name                                     value                                                            
+0       ENUM    1       MIC Bias VCM Bandgap                     High Performance                                                 
+1       INT     1       DMIC MIC Comp Filter Config              5                                                                
+2       ENUM    1       MIC1 Boost Volume                        30d                                                           
 3       ENUM    1       MIC2 Boost Volume                        30db                                                             
 4       ENUM    1       MIC1 Volume                              20db                                                             
 5       ENUM    1       MIC2 Volume                              20db                                                             
@@ -163,7 +167,7 @@ DMIC34 BQ PreAttenuation Volume: 15 (range 0->15)
 145     ENUM    1       MIC1 Mux                                 IN12
 ```
 
-## not recording
+## when idle
 ```
 Mixer name: 'max98091-audio'                                                                                                      
 Number of controls: 146                                                                                                           
