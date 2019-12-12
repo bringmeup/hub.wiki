@@ -11,6 +11,10 @@ nexo:/ # tinymix 75
 DMIC34 BQ PreAttenuation Volume: 15 (range 0->15)                                      
 ```
 
+## idle vs recording
+![](https://github.com/bringmeup/hub/raw/master/wiki/images/adc-changes1.png)
+![](https://github.com/bringmeup/hub/raw/master/wiki/images/adc-changes2.png)
+
 ## when recording
 ```
 Number of controls: 146                                                                                                           
