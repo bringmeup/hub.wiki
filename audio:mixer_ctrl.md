@@ -115,8 +115,6 @@ ctl     type    num     name                                     value
 95      BOOL    1       Right Speaker Mixer MIC1 Switch          Off                                                              
 96      BOOL    1       Right Speaker Mixer MIC2 Switch          Off                                                              
 97      BOOL    1       Left Speaker Mixer Left DAC Switch       On
-
-97      BOOL    1       Left Speaker Mixer Left DAC Switch       On
 98      BOOL    1       Left Speaker Mixer Right DAC Switch      Off
 99      BOOL    1       Left Speaker Mixer LINEA Switch          Off
 100     BOOL    1       Left Speaker Mixer LINEB Switch          Off
