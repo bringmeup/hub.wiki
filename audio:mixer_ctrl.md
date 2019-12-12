@@ -1,4 +1,15 @@
 # current status (some noise present)
+
+```
+MIC2 Boost Volume:      Disabled        0db     20db    >30db
+MIC2 Volume:    >20db   19db    18db    17db    16db    15db    14db    13db    12db    11db    10db    9db     8db     7db     6d5
+db      4db     3db     2db     1db     0db
+nexo:/ # tinymix 133                                                           
+Left ADC Mixer MIC1 Switch: Off
+nexo:/ # tinymix 75                                                            
+DMIC34 BQ PreAttenuation Volume: 15 (range 0->15)                                      
+```
+
 ```
 Mixer name: 'max98091-audio'                                                                                                      
 Number of controls: 146                                                                                                           
