@@ -21,3 +21,5 @@ e2fsck 1.42.9 (28-Dec-2013)
 /dev/block/mmcblk0p7 has unsupported feature(s): metadata_csum
 e2fsck: Get a newer version of e2fsck!
 ```
+I've read somewhere:
+> It looks like the metadata_csum option is only supported in fsck v1.43, not the 1.42 
