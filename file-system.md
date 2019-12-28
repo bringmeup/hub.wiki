@@ -13,3 +13,11 @@ after "umount -a"
 /dev/block/mmcblk0p6 on /system type ext4 (ro,seclabel,relatime,data=ordered)
 /dev/block/mmcblk0p5 on /data type ext4 (rw,seclabel,nosuid,nodev,noatime,nodiratime,noauto_da_alloc,errors=panic,data=ordered)
 ```
+
+and here is the first problem I would like to fix:
+```
+nexo:/ # e2fsck /dev/block/mmcblk0p7                                           
+e2fsck 1.42.9 (28-Dec-2013)
+/dev/block/mmcblk0p7 has unsupported feature(s): metadata_csum
+e2fsck: Get a newer version of e2fsck!
+```
