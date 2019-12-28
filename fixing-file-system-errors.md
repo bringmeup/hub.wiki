@@ -113,4 +113,110 @@ My PC has the following in ``/etc/mke2fs.conf``
                 inode_size = 256
 ```
 
-This probably means that we can (and should) disable metadata_csum
+This probably means that we can (and should) disable metadata_csum.
+
+This can be adding ``-O ^metadata_csum`` to ``mkfs.ext4`` invocation.
+
+However: when I've removed it from every partition my board was not booting properly due to ``Bad data CRC``
+
+```
+U-Boot 2017.07-28721-g0826dd9492 (Dec 28 2019 - 16:39:44 +0100)                                                                    
+                                                                                                                                   
+CPU:   Freescale i.MX6QP rev1.0 at 792 MHz                                                                                         
+Reset cause: POR                                                                                                                   
+Board: nexo                                                                                                                        
+I2C:   ready                                                                                                                       
+DRAM:  2 GiB                                                                                                                       
+MMC:   FSL_SDHC: 0, FSL_SDHC: 1                                                                                                    
+Display: lvds:1080P60 (1920x1080)                                                                                                  
+In:    serial                     
+Out:   serial                                                                                                                      
+Err:   serial                                                                                                                      
+Net:   no PHY found                                                                                                                
+No ethernet found.                                                                                                                 
+Hit any key to stop autoboot:  0                                                                                                   
+switch to partitions #0, OK                                                                                                        
+mmc0 is current device                                                                                                             
+Scanning mmc 0:1...                                                                                                                
+Found U-Boot script /6x_bootscript                                                                                                 
+4014 bytes read in 6 ms (653.3 KiB/s)                                                                                              
+## Executing script at 10008000                                                                                                    
+================================                                                                                                   
+            welcome                                                                                                                
+          6x_bootscript                                                                                                            
+================================                                                                                                   
+board = nexo                                                                                                                       
+disk = 0                                                                                                                           
+dtype = mmc                                                                                                                        
+bootpart = 1                                                                                                                       
+uboot_defconfig = nexo                                                                                                             
+--------------------------------                                                                                                   
+** File not found uEnv.txt **                                                                                                      
+45089 bytes read in 11 ms (3.9 MiB/s)                                                                                              
+8379856 bytes read in 407 ms (19.6 MiB/s)                                                                                          
+1638104 bytes read in 84 ms (18.6 MiB/s)                                                                                           
+Kernel image @ 0x10800000 [ 0x000000 - 0x7fddd0 ]                                                                                  
+## Loading init Ramdisk from Legacy Image at 13800000 ...                                                                          
+   Image Name:   RAM Disk                                                                                                          
+   Image Type:   ARM Linux RAMDisk Image (gzip compressed)                                                                         
+   Data Size:    1638040 Bytes = 1.6 MiB                                                                                           
+   Load Address: 00000000                                                                                                          
+   Entry Point:  00000000                                                                                                          
+   Verifying Checksum ... Bad Data CRC                                                                                             
+Ramdisk image is corrupt or invalid                                                                                                
+Error loading the OS                                                                                                               
+SCRIPT FAILED: continuing...                                                                                                       
+timeout irqstat=10000                                                                                                              
+timeout irqstat=10000                                                                                                              
+timeout irqstat=10000                                                                                                              
+Card did not respond to voltage select!                                                                                            
+mmc_init: -95, time 92                                                                                                             
+starting USB...                                                                                                                    
+USB0:   Port not available.                                                                                                        
+USB1:   USB EHCI 1.00                                                                                                              
+scanning bus 1 for devices... 1 USB Device(s) found                                                                                
+       scanning usb for storage devices... 0 Storage Device(s) found                                                               
+       scanning usb for ethernet devices... 0 Ethernet Device(s) found                                                             
+                                                                                                                                   
+USB device 0: unknown device                                                                                                       
+=> 
+```
+
+It's strange (has to be checked once more, but after removing ``data_checksum`` flag from all partitions board started to boot a bit better, thouth it looks like services are nost starting up properly:
+
+```
+init: Starting service 'mediaextractor'...
+init: Service 'mediadrm' (pid 12875) killed by signal 6
+init: Service 'mediadrm' (pid 12875) killing any children in process group
+init: Starting service 'media'...
+mxc_cam_select_input: input(0) CSI IC MEM
+init: Service 'mediaextractor' (pid 12876) killed by signal 6
+init: Service 'mediaextractor' (pid 12876) killing any children in process group
+init: Service 'media' (pid 12883) killed by signal 6
+init: Service 'media' (pid 12883) killing any children in process group
+ov5640_set_virtual_channel: virtual channel=1
+mxc_cam_select_input: input(0) CSI IC MEM
+init: Starting service 'zygote'...
+init: Starting service 'audioserver'...
+init: Starting service 'netd'...
+init: Service 'zygote' (pid 12896) killed by signal 6
+init: Service 'zygote' (pid 12896) killing any children in process group
+init: write_file: Unable to open '/sys/android_power/request_state': No such file or directory
+init: write_file: Unable to write to '/sys/power/state': Invalid argument
+init: Service 'audioserver' is being killed...
+init: Service 'cameraserver' is being killed...
+init: Service 'netd' is being killed...
+init: Service 'cameraserver' (pid 12874) killed by signal 9
+init: Service 'cameraserver' (pid 12874) killing any children in process group
+init: Service 'audioserver' (pid 12897) killed by signal 9
+```
+Not sure what causes it... Here is how filesystems mountpoints look like:
+
+```
+/dev/block/mmcblk0p1 on /boot type ext4 (rw,seclabel,noatime,nodiratime,errors=remount-ro,data=ordered)                           
+/dev/block/mmcblk0p2 on /recovery type ext4 (rw,seclabel,noatime,nodiratime,errors=remount-ro,data=ordered)                       
+/dev/block/mmcblk0p6 on /system type ext4 (ro,seclabel,relatime,data=ordered)                                                     
+/dev/block/mmcblk0p5 on /data type ext4 (rw,seclabel,nosuid,nodev,noatime,nodiratime,noauto_da_alloc,errors=panic,data=ordered)   
+/dev/block/mmcblk0p7 on /cache type ext4 (rw,seclabel,nosuid,nodev,relatime,data=ordered)                                         
+/dev/block/mmcblk0p8 on /vendor type ext4 (ro,seclabel,nosuid,nodev,relatime,data=ordered)
+```
