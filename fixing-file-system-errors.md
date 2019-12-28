@@ -210,13 +210,21 @@ init: Service 'cameraserver' (pid 12874) killed by signal 9
 init: Service 'cameraserver' (pid 12874) killing any children in process group
 init: Service 'audioserver' (pid 12897) killed by signal 9
 ```
-Not sure what causes it... Here is how filesystems mountpoints look like:
+Not sure what causes it... Filesystems are mounted ok. Here is the logcat.
 
 ```
-/dev/block/mmcblk0p1 on /boot type ext4 (rw,seclabel,noatime,nodiratime,errors=remount-ro,data=ordered)                           
-/dev/block/mmcblk0p2 on /recovery type ext4 (rw,seclabel,noatime,nodiratime,errors=remount-ro,data=ordered)                       
-/dev/block/mmcblk0p6 on /system type ext4 (ro,seclabel,relatime,data=ordered)                                                     
-/dev/block/mmcblk0p5 on /data type ext4 (rw,seclabel,nosuid,nodev,noatime,nodiratime,noauto_da_alloc,errors=panic,data=ordered)   
-/dev/block/mmcblk0p7 on /cache type ext4 (rw,seclabel,nosuid,nodev,relatime,data=ordered)                                         
-/dev/block/mmcblk0p8 on /vendor type ext4 (ro,seclabel,nosuid,nodev,relatime,data=ordered)
-```
+01-01 00:00:09.679   222   222 I vold    : Vold 3.0 (the awakening) firing up                                                      
+01-01 00:00:09.680   222   222 V vold    : Detected support for: exfat ext4 f2fs ntfs vfat                                         
+01-01 00:00:09.686   222   222 W Vold    : Tearing down stale mount /mnt/shm                                                       
+01-01 00:00:10.008   222   227 D vold    : e4crypt_init_user0                                                                      
+01-01 00:00:10.008   222   227 D vold    : e4crypt_prepare_user_storage for volume null, user 0, serial 0, flags 1                 
+01-01 00:00:10.008   222   227 D vold    : Preparing: /data/system/users/0                                                        
+01-01 00:00:10.063   222   227 D vold    : Preparing: /data/misc/profiles/cur/0                                                    
+01-01 00:00:10.064   222   227 D vold    : Preparing: /data/misc/profiles/cur/0/foreign-dex                                        
+01-01 00:00:10.065   222   227 D vold    : Preparing: /data/system_de/0                                                            
+01-01 00:00:10.065   222   227 D vold    : Preparing: /data/misc_de/0                                                              
+01-01 00:00:10.065   222   227 D vold    : Preparing: /data/user_de/0                                                              
+01-01 00:00:10.066   222   227 D vold    : e4crypt_unlock_user_key 0 serial=0 token_present=0                                      
+01-01 00:00:10.066   222   227 E vold    : Failed to chmod /data/system_ce/0: No such file or directory                            
+01-01 00:00:10.067   222   227 E vold    : Failed to chmod /data/misc_ce/0: No such file or directory                              
+01-01 00:00:10.067   222   227 E vold    : Failed to chmod /data/media/0: No such file or directory```
