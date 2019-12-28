@@ -31,7 +31,12 @@ To be able to work with the image on the host
 img2img userdata.img userdata.img.uncompressed
 ```
 
+```
 dumpe2fs ./userdata.img.uncompressed
+```
+
+shows that each group has a ``csum`` value -- this (probably) is what is not supported by our fsck
+
 ```
 dumpe2fs 1.44.6 (5-Mar-2019)       
 Filesystem volume name:   data                      
