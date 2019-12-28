@@ -1,3 +1,5 @@
+Issue: https://github.com/bringmeup/hub/issues/9
+
 default (after boot)
 ```
 /dev/block/mmcblk0p1 on /boot type ext4 (rw,seclabel,noatime,nodiratime,errors=remount-ro,data=ordered)                            
