@@ -210,7 +210,7 @@ init: Service 'cameraserver' (pid 12874) killed by signal 9
 init: Service 'cameraserver' (pid 12874) killing any children in process group
 init: Service 'audioserver' (pid 12897) killed by signal 9
 ```
-Not sure what causes it... Filesystems are mounted ok. Here is the logcat.
+Not sure what causes it... Filesystems are mounted ok. Here is the logcat. What is unexpected is ``Failed to chmod /data/system_ce/0: No such file or directory``
 
 ```
 01-01 00:00:09.679   222   222 I vold    : Vold 3.0 (the awakening) firing up                                                      
