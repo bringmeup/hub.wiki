@@ -106,3 +106,11 @@ Group 15: (Blocks 491520-511999) csum 0xbbba [INODE_UNINIT, ITABLE_ZEROED]
   Free blocks: 500022, 500025, 500027, 500029, 500031, 500050, 500052, 500054, 501264, 501266, 501418, 501420, 501455, 501457, 501505-511999
   Free inodes: 120001-128000
 ```
+
+My PC has the following in ``/etc/mke2fs.conf``
+```
+                features = has_journal,extent,huge_file,flex_bg,metadata_csum,64bit,dir_nlink,extra_isize
+                inode_size = 256
+```
+
+This probably means that we can (and should) disable metadata_csum
