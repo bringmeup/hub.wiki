@@ -1,29 +1,15 @@
-default after boot
+default (after boot)
 ```
-rootfs on / type rootfs (ro,seclabel,size=799068k,nr_inodes=100783)                                                                
-tmpfs on /dev type tmpfs (rw,seclabel,nosuid,relatime,mode=755)                                                                    
-devpts on /dev/pts type devpts (rw,seclabel,relatime,mode=600,ptmxmode=000)                                                        
-proc on /proc type proc (rw,relatime,gid=3009,hidepid=2)                                                                           
-sysfs on /sys type sysfs (rw,seclabel,relatime)                                                                                    
-selinuxfs on /sys/fs/selinux type selinuxfs (rw,relatime)                                                                          
-none on /sys/kernel/debug type debugfs (rw,seclabel,relatime)                                                                      
-none on /acct type cgroup (rw,relatime,cpuacct)                                                                                    
-tmpfs on /mnt type tmpfs (rw,seclabel,relatime,mode=755,gid=1000)                                                                  
-none on /config type configfs (rw,relatime)                                                                                        
-none on /dev/cpuctl type cgroup (rw,relatime,cpu)                                                                                  
-pstore on /sys/fs/pstore type pstore (rw,seclabel,relatime)                                                                        
 /dev/block/mmcblk0p1 on /boot type ext4 (rw,seclabel,noatime,nodiratime,errors=remount-ro,data=ordered)                            
 /dev/block/mmcblk0p2 on /recovery type ext4 (rw,seclabel,noatime,nodiratime,errors=remount-ro,data=ordered)                        
 /dev/block/mmcblk0p6 on /system type ext4 (ro,seclabel,relatime,data=ordered)                                                      
 /dev/block/mmcblk0p5 on /data type ext4 (rw,seclabel,nosuid,nodev,noatime,nodiratime,noauto_da_alloc,errors=panic,data=ordered)    
 /dev/block/mmcblk0p7 on /cache type ext4 (rw,seclabel,nosuid,nodev,relatime,data=ordered)                                          
 /dev/block/mmcblk0p8 on /vendor type ext4 (ro,seclabel,nosuid,nodev,relatime,data=ordered)                                         
-adb on /dev/usb-ffs/adb type functionfs (rw,relatime)                                                                              
-tracefs on /sys/kernel/debug/tracing type tracefs (rw,seclabel,relatime)                                                           
-tmpfs on /storage type tmpfs (rw,seclabel,relatime,mode=755,gid=1000)                                                              
-/dev/fuse on /mnt/runtime/default/emulated type fuse (rw,nosuid,nodev,noexec,noatime,user_id=1023,group_id=1023,default_permission)
-/dev/fuse on /storage/emulated type fuse (rw,nosuid,nodev,noexec,noatime,user_id=1023,group_id=1023,default_permissions,allow_othe)
-/dev/fuse on /mnt/runtime/read/emulated type fuse (rw,nosuid,nodev,noexec,noatime,user_id=1023,group_id=1023,default_permissions,a)
-/dev/fuse on /mnt/runtime/write/emulated type fuse (rw,nosuid,nodev,noexec,noatime,user_id=1023,group_id=1023,default_permissions,)
+```
 
+after "umount -a"
+```
+/dev/block/mmcblk0p6 on /system type ext4 (ro,seclabel,relatime,data=ordered)
+/dev/block/mmcblk0p5 on /data type ext4 (rw,seclabel,nosuid,nodev,noatime,nodiratime,noauto_da_alloc,errors=panic,data=ordered)
 ```
