@@ -227,9 +227,12 @@ Not sure what causes it... Filesystems are mounted ok. Here is the logcat. What 
 01-01 00:00:10.066   222   227 D vold    : e4crypt_unlock_user_key 0 serial=0 token_present=0                                      
 01-01 00:00:10.066   222   227 E vold    : Failed to chmod /data/system_ce/0: No such file or directory                            
 01-01 00:00:10.067   222   227 E vold    : Failed to chmod /data/misc_ce/0: No such file or directory                              
-01-01 00:00:10.067   222   227 E vold    : Failed to chmod /data/media/0: No such file or directory```
+01-01 00:00:10.067   222   227 E vold    : Failed to chmod /data/media/0: No such file or directory
+01-01 00:00:10.068     1     1 I vdc     : 200 224 Command succeeded
+```
 
 but on another boot (after disabling the encryption) I get
+
 ```
 01-01 00:00:09.459   220   220 I vold    : Vold 3.0 (the awakening) firing up                                                     
 01-01 00:00:09.460   220   220 V vold    : Detected support for: exfat ext4 f2fs ntfs vfat                                        
@@ -245,5 +248,84 @@ but on another boot (after disabling the encryption) I get
 01-01 00:00:09.927   220   225 D vold    : e4crypt_unlock_user_key 0 serial=0 token_present=0                                     
 01-01 00:00:09.927   220   225 E vold    : Failed to chmod /data/system_ce/0: No such file or directory                           
 01-01 00:00:09.928   220   225 E vold    : Failed to chmod /data/misc_ce/0: No such file or directory                             
-01-01 00:00:09.928   220   225 E vold    : Failed to chmod /data/media/0: No such file or directory 
+01-01 00:00:09.928   220   225 E vold    : Failed to chmod /data/media/0: No such file or directory
+01-01 00:00:09.929     1     1 I vdc     : 200 222 Command succeeded 
 ```
+
+It seems, that the only difference between OK and NOK cases is VDC...
+
+# dumps
+## good case
+### dmesg
+```
+$ dmesg | grep -e vdc -e fsck -e audit -e vold
+audit: initializing netlink subsys (disabled)
+audit: type=2000 audit(1.100:1): initialized
+audit: type=1403 audit(2.590:2): policy loaded auid=4294967295 ses=4294967295
+fs_mgr: Running /system/bin/e2fsck on /dev/block/mmcblk0p5
+random: e2fsck urandom read with 88 bits of entropy available
+(stk) :ldisc_install = 0e2fsck: e2fsck 1.42.9 (28-Dec-2013)
+e2fsck: Pass 1: Checking inodes, blocks, and sizes
+e2fsck: Pass 2: Checking directory structure
+e2fsck: Pass 3: Checking directory connectivity
+e2fsck: Pass 4: Checking reference counts
+e2fsck: Pass 5: Checking group summary information
+e2fsck: data: 965/842128 files (4.6% non-contiguous), 86706/3365888 blocks
+fs_mgr: Running /system/bin/e2fsck on /dev/block/mmcblk0p7
+e2fsck: e2fsck 1.42.9 (28-Dec-2013)
+e2fsck: Pass 1: Checking inodes, blocks, and sizes
+e2fsck: Pass 2: Checking directory structure
+e2fsck: Pass 3: Checking directory connectivity
+e2fsck: Pass 4: Checking reference counts
+e2fsck: Pass 5: Checking group summary information
+e2fsck: cache: 14/32768 files (0.0% non-contiguous), 6357/131072 blocks
+fs_mgr: Running /system/bin/e2fsck on /dev/block/mmcblk0p8
+e2fsck: e2fsck 1.42.9 (28-Dec-2013)
+e2fsck: Pass 1: Checking inodes, blocks, and sizes
+e2fsck: Pass 2: Checking directory structure
+e2fsck: Pass 3: Checking directory connectivity
+e2fsck: Pass 4: Checking reference counts
+e2fsck: Pass 5: Checking group summary information
+e2fsck: vendor: 18/2560 files (0.0% non-contiguous), 1589/10240 blocks
+init: (Parsing /system/etc/init/vdc.rc took 0.00s.)
+init: (Parsing /system/etc/init/vold.rc took 0.00s.)
+logd.auditd: start
+init: Starting service 'vold'...
+```
+
+### logcat
+```
+$ logcat | grep -e vdc -e fsck -e audit -e vold
+01-01 00:00:01.100   210   210 W auditd  : type=2000 audit(0.0:1): initialized
+01-01 00:00:02.590   210   210 I auditd  : type=1403 audit(0.0:2): policy loaded auid=4294967295 ses=4294967295
+01-01 00:00:09.288   220   220 I vold    : Vold 3.0 (the awakening) firing up
+01-01 00:00:09.288   220   220 V vold    : Detected support for: exfat ext4 f2fs ntfs vfat
+01-01 00:00:09.628   220   225 D vold    : e4crypt_init_user0
+01-01 00:00:09.628   220   225 D vold    : e4crypt_prepare_user_storage for volume null, user 0, serial 0, flags 1
+01-01 00:00:09.628   220   225 D vold    : Preparing: /data/system/users/0
+01-01 00:00:09.683   220   225 D vold    : Preparing: /data/misc/profiles/cur/0
+01-01 00:00:09.684   220   225 D vold    : Preparing: /data/misc/profiles/cur/0/foreign-dex
+01-01 00:00:09.685   220   225 D vold    : Preparing: /data/system_de/0
+01-01 00:00:09.685   220   225 D vold    : Preparing: /data/misc_de/0
+01-01 00:00:09.686   220   225 D vold    : Preparing: /data/user_de/0
+01-01 00:00:09.686   220   225 D vold    : e4crypt_unlock_user_key 0 serial=0 token_present=0
+01-01 00:00:09.689     1     1 I vdc     : 200 222 Command succeeded
+01-01 00:00:23.976   220   225 D vold    : e4crypt_unlock_user_key 0 serial=0 token_present=0
+01-01 00:00:23.979   512   526 I ActivityManager: Force stopping com.android.providers.media appid=10007 user=-1: vold reset
+01-01 00:00:24.034   220   224 V vold    : Waiting for FUSE to spin up...
+01-01 00:00:24.084   220   224 V vold    : Waiting for FUSE to spin up...
+01-01 00:00:24.135   220   224 V vold    : Waiting for FUSE to spin up...
+12-29 01:13:25.319   220   225 D vold    : e4crypt_prepare_user_storage for volume null, user 0, serial 0, flags 2
+12-29 01:13:25.319   220   225 D vold    : Preparing: /data/system_ce/0
+12-29 01:13:25.320   220   225 D vold    : Preparing: /data/misc_ce/0
+12-29 01:13:25.320   220   225 D vold    : Preparing: /data/media/0
+12-29 01:13:25.320   220   225 D vold    : Preparing: /data/data
+12-29 01:13:25.817   220   224 D vold    : Linking /storage/emulated/0 to /mnt/user/0/primary
+12-29 01:13:27.777   512  1066 I BootReceiver: Copying audit failures to DropBox
+12-29 01:13:27.778   512  1066 I BootReceiver: Checking for fsck errors
+
+```
+
+## good case
+### dmesg
+### logcat
