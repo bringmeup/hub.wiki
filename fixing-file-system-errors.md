@@ -70,11 +70,12 @@ init: Service 'mediaextractor' (pid 12876) killing any children in process group
 ```
 
 It looks like there is yet another problem with:
-- filesystem
--- I've tried to run ``e2fsck -fn /dev/block/mmcblk0p5`` from host on every partition -- **did not help**
-- images generation (it looks like sometimes imager are "wonky")
--- I've tried 2 times to flash everything except system partition without formatting by ``/device/nexwell/mksdcard.sh /dev/mmcblk0 --noformat --noimages`` -- **did not help**
--- I've tried to flash everything without formatting by ``/device/nexwell/mksdcard.sh /dev/mmcblk0 --noformat`` -- **helped**
+* filesystem
+  * I've tried to run ``e2fsck -fn /dev/block/mmcblk0p5`` from host on every partition -- **did not help**
+* images generation (it looks like sometimes imager are "wonky")
+  * I've tried 2 times to flash everything except system partition without formatting by ``/device/nexwell/mksdcard.sh /dev/mmcblk0 --noformat --noimages`` -- **did not help**
+  * I've tried to flash everything without formatting by ``/device/nexwell/mksdcard.sh /dev/mmcblk0 --noformat`` **helped**
+
 
 
 ## dumps
