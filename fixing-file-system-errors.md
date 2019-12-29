@@ -144,6 +144,25 @@ $ logcat | grep -e vdc -e fsck -e audit -e vold
 ```
 
 ### bad case
+#### fsck
+```
+2fsck -fn /dev/block/mmcblk0p5                                       
+e2fsck 1.42.9 (28-Dec-2013)
+Warning!  /dev/block/mmcblk0p5 is in use.
+Warning: skipping journal recovery because doing a read-only filesystem check.
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+Free blocks count wrong (3284900, counted=3281772).
+Fix? no
+
+Free inodes count wrong (842082, counted=841962).
+Fix? no
+
+data: 46/842128 files (23.9% non-contiguous), 80988/3365888 blocks
+```
 #### dmesg
 ```
 dmesg | grep -e vdc -e fsck -e audit -e vold                                                                                       
