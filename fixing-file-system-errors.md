@@ -228,3 +228,22 @@ Not sure what causes it... Filesystems are mounted ok. Here is the logcat. What 
 01-01 00:00:10.066   222   227 E vold    : Failed to chmod /data/system_ce/0: No such file or directory                            
 01-01 00:00:10.067   222   227 E vold    : Failed to chmod /data/misc_ce/0: No such file or directory                              
 01-01 00:00:10.067   222   227 E vold    : Failed to chmod /data/media/0: No such file or directory```
+
+but on another boot (after disabling the encryption) I get
+```
+01-01 00:00:09.459   220   220 I vold    : Vold 3.0 (the awakening) firing up                                                     
+01-01 00:00:09.460   220   220 V vold    : Detected support for: exfat ext4 f2fs ntfs vfat                                        
+01-01 00:00:09.466   220   220 W Vold    : Tearing down stale mount /mnt/shm                                                      
+01-01 00:00:09.868   220   225 D vold    : e4crypt_init_user0                                                                     
+01-01 00:00:09.868   220   225 D vold    : e4crypt_prepare_user_storage for volume null, user 0, serial 0, flags 1                
+01-01 00:00:09.868   220   225 D vold    : Preparing: /data/system/users/0                                                        
+01-01 00:00:09.924   220   225 D vold    : Preparing: /data/misc/profiles/cur/0                                                   
+01-01 00:00:09.924   220   225 D vold    : Preparing: /data/misc/profiles/cur/0/foreign-dex                                       
+01-01 00:00:09.925   220   225 D vold    : Preparing: /data/system_de/0                                                           
+01-01 00:00:09.926   220   225 D vold    : Preparing: /data/misc_de/0                                                             
+01-01 00:00:09.926   220   225 D vold    : Preparing: /data/user_de/0                                                             
+01-01 00:00:09.927   220   225 D vold    : e4crypt_unlock_user_key 0 serial=0 token_present=0                                     
+01-01 00:00:09.927   220   225 E vold    : Failed to chmod /data/system_ce/0: No such file or directory                           
+01-01 00:00:09.928   220   225 E vold    : Failed to chmod /data/misc_ce/0: No such file or directory                             
+01-01 00:00:09.928   220   225 E vold    : Failed to chmod /data/media/0: No such file or directory 
+```
