@@ -54,7 +54,7 @@ Ramdisk image is corrupt or invalid
 Indeed -- somtimes ``ramdisk.img`` from boot partition has wrong CRC -- maybe this can be checked by flashing script?
 
 ## fix
-I've prepared a fix that remove ``metadata_csum`` flag from the filesystems.
+I've prepared a fix that remove ``metadata_csum`` flag from the filesystems, and added ``check`` option to ``fstab``. This allowed me to run ``ef2sck -y`` for userdata and cache partitions as shown [here](http://androidxref.com/7.1.2_r36/xref/system/vold/fs/Ext4.cpp)
 
 # Bootloop problem (after fixing CRC)
 After removing ``metadata_csum`` I sometimes get bootlop:
