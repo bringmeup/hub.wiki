@@ -326,6 +326,6 @@ $ logcat | grep -e vdc -e fsck -e audit -e vold
 
 ```
 
-## good case
+## bad case
 ### dmesg
 ### logcat
