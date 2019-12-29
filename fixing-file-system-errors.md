@@ -172,42 +172,6 @@ data: 46/842128 files (23.9% non-contiguous), 80988/3365888 blocks
 ```
 #### dmesg
 ```
-dmesg | grep -e vdc -e fsck -e audit -e vold                                                                                       
-audit: initializing netlink subsys (disabled)                                                                                      
-audit: type=2000 audit(1.100:1): initialized                                                                                       
-audit: type=1403 audit(2.600:2): policy loaded auid=4294967295 ses=4294967295                                                      
-fs_mgr: Running /system/bin/e2fsck on /dev/block/mmcblk0p5                                                                         
-random: e2fsck urandom read with 82 bits of entropy available                                                                      
-(stk) :ldisc_install = 0e2fsck: e2fsck 1.42.9 (28-Dec-2013)                                                                        
-e2fsck: Pass 1: Checking inodes, blocks, and sizes                                                                                 
-e2fsck: Pass 2: Checking directory structure                                                                                       
-e2fsck: Pass 3: Checking directory connectivity                                                                                    
-e2fsck: Pass 4: Checking reference counts
-e2fsck: Pass 5: Checking group summary information
-e2fsck: data: 46/842128 files (0.0% non-contiguous), 80988/3365888 blocks                                                         
-fs_mgr: Running /system/bin/e2fsck on /dev/block/mmcblk0p7
-e2fsck: e2fsck 1.42.9 (28-Dec-2013)
-e2fsck: Pass 1: Checking inodes, blocks, and sizes
-e2fsck: Pass 2: Checking directory structure
-e2fsck: Pass 3: Checking directory connectivity
-e2fsck: Pass 4: Checking reference counts
-e2fsck: Pass 5: Checking group summary information
-e2fsck: cache: 11/32768 files (0.0% non-contiguous), 6353/131072 blocks                                                           
-fs_mgr: Running /system/bin/e2fsck on /dev/block/mmcblk0p8
-e2fsck: e2fsck 1.42.9 (28-Dec-2013)
-e2fsck: Pass 1: Checking inodes, blocks, and sizes
-e2fsck: Pass 2: Checking directory structure
-e2fsck: Pass 3: Checking directory connectivity
-e2fsck: Pass 4: Checking reference counts
-e2fsck: Pass 5: Checking group summary information
-e2fsck: vendor: 18/2560 files (0.0% non-contiguous), 1589/10240 blocks                                                            
-init: (Parsing /system/etc/init/vdc.rc took 0.00s.)
-init: (Parsing /system/etc/init/vold.rc took 0.00s.)
-logd.auditd: start
-init: Starting service 'vold'...
-```
-#### logcat
-```
 $ dmesg | grep -e vdc -e fsck -e audit -e vold -e fs_mgr                                                                
 audit: initializing netlink subsys (disabled)                                                                                      
 audit: type=2000 audit(1.100:1): initialized                                                                                       
@@ -255,4 +219,23 @@ init: (Parsing /system/etc/init/vold.rc took 0.00s.)
 logd.auditd: start
 init: Starting service 'vold'...
 fs_mgr: boot device base == mmcblk0
+
 ```
+#### logcat
+```
+01-01 00:00:09.459   220   220 I vold    : Vold 3.0 (the awakening) firing up                                                      
+01-01 00:00:09.460   220   220 V vold    : Detected support for: exfat ext4 f2fs ntfs vfat                                        
+01-01 00:00:09.466   220   220 W Vold    : Tearing down stale mount /mnt/shm                                                       
+01-01 00:00:09.868   220   225 D vold    : e4crypt_init_user0                                                           
+01-01 00:00:09.868   220   225 D vold    : e4crypt_prepare_user_storage for volume null, user 0, serial 0, flags 1                 
+01-01 00:00:09.868   220   225 D vold    : Preparing: /data/system/users/0                                                        
+01-01 00:00:09.924   220   225 D vold    : Preparing: /data/misc/profiles/cur/0                                                   
+01-01 00:00:09.924   220   225 D vold    : Preparing: /data/misc/profiles/cur/0/foreign-dex                                       
+01-01 00:00:09.925   220   225 D vold    : Preparing: /data/system_de/0                                                           
+01-01 00:00:09.926   220   225 D vold    : Preparing: /data/misc_de/0                                                             
+01-01 00:00:09.926   220   225 D vold    : Preparing: /data/user_de/0                                                             
+01-01 00:00:09.927   220   225 D vold    : e4crypt_unlock_user_key 0 serial=0 token_present=0                                     
+01-01 00:00:09.927   220   225 E vold    : Failed to chmod /data/system_ce/0: No such file or directory                           
+01-01 00:00:09.928   220   225 E vold    : Failed to chmod /data/misc_ce/0: No such file or directory                             
+01-01 00:00:09.928   220   225 E vold    : Failed to chmod /data/media/0: No such file or directory                               
+01-01 00:00:09.929     1     1 I vdc     : 200 222 Command succeeded```
