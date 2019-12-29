@@ -1,3 +1,5 @@
+# CRC Problem
+
 Issue: https://github.com/bringmeup/hub/issues/9
 
 default (after boot)
@@ -51,11 +53,11 @@ Ramdisk image is corrupt or invalid
 
 Indeed -- somtimes ``ramdisk.img`` from boot partition has wrong CRC -- maybe this can be checked by flashing script?
 
-# CRC fix
+## fix
 I've prepared a fix that remove ``metadata_csum`` flag from the filesystems.
 
-# new problem -- sdcard not ok sometims
-Sometimes after flashing the sdcard I get bootlop:
+# Bootloop
+After removing ``metadata_csum`` I sometimes get bootlop:
 
 ```
 init: Starting service 'mediaextractor'...
@@ -65,24 +67,9 @@ init: Starting service 'media'...
 mxc_cam_select_input: input(0) CSI IC MEM
 init: Service 'mediaextractor' (pid 12876) killed by signal 6
 init: Service 'mediaextractor' (pid 12876) killing any children in process group
-init: Service 'media' (pid 12883) killed by signal 6
-init: Service 'media' (pid 12883) killing any children in process group
-ov5640_set_virtual_channel: virtual channel=1
-mxc_cam_select_input: input(0) CSI IC MEM
-init: Starting service 'zygote'...
-init: Starting service 'audioserver'...
-init: Starting service 'netd'...
-init: Service 'zygote' (pid 12896) killed by signal 6
-init: Service 'zygote' (pid 12896) killing any children in process group
-init: write_file: Unable to open '/sys/android_power/request_state': No such file or directory
-init: write_file: Unable to write to '/sys/power/state': Invalid argument
-init: Service 'audioserver' is being killed...
-init: Service 'cameraserver' is being killed...
-init: Service 'netd' is being killed...
-init: Service 'cameraserver' (pid 12874) killed by signal 9
-init: Service 'cameraserver' (pid 12874) killing any children in process group
-init: Service 'audioserver' (pid 12897) killed by signal 9
 ```
+
+It looks like there is a problem with the filesystem...
 
 ## dumps
 ### good case
