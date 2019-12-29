@@ -56,7 +56,7 @@ Indeed -- somtimes ``ramdisk.img`` from boot partition has wrong CRC -- maybe th
 ## fix
 I've prepared a fix that remove ``metadata_csum`` flag from the filesystems.
 
-# Bootloop
+# Bootloop problem (after fixing CRC)
 After removing ``metadata_csum`` I sometimes get bootlop:
 
 ```
@@ -69,7 +69,10 @@ init: Service 'mediaextractor' (pid 12876) killed by signal 6
 init: Service 'mediaextractor' (pid 12876) killing any children in process group
 ```
 
-It looks like there is a problem with the filesystem...
+It looks like there is yet another problem with:
+- filesystem (I've tried to run ``e2fsck -fn /dev/block/mmcblk0p5`` from host on every partition -- did not help)
+- images generation (it looks like sometimes imager are "wonky")
+
 
 ## dumps
 ### good case
